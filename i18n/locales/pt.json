@@ -1,0 +1,66 @@
+{
+  "common": {
+    "backToDesk": "Voltar à mesa",
+    "backToTop": "Voltar ao topo",
+    "toTop": "ao topo",
+    "switchLang": "Read in English",
+    "switchLangAria": "Read this page in English"
+  },
+  "home": {
+    "sayHello": "Diga oi!",
+    "workbench": "Bancada",
+    "workbenchNote": "Apps que eu idealizei, construí e uso de verdade",
+    "live": "No ar",
+    "exploreWork": "Conheça os apps",
+    "viewProjectsAria": "Ver meus apps",
+    "career": "Trabalho fixo",
+    "careerLine": "Construindo sistemas multiagentes de IA no iFood, depois de mais de 7 anos entregando frontend, backend e mobile em fintech, startups e times internacionais.",
+    "unfoldTimeline": "Desdobrar a linha do tempo",
+    "viewTrajectoryAria": "Ver trajetória profissional"
+  },
+  "projects": {
+    "seoTitle": "Apps",
+    "ogTitle": "Apps criados por",
+    "description": "Apps criados por Carolina Ribeiro Oliveira: Trem que Sorteia, um amigo oculto que roda no WhatsApp; Itinera, um planejador de viagens com IA baseado em tempos reais de deslocamento; e Nudge, um app de hábitos mobile-first.",
+    "ogDescription": "Conheça a bancada de Carolina Ribeiro Oliveira: os apps dela, da ideia à produção.",
+    "srTitle": "Apps de Carolina Ribeiro Oliveira - ",
+    "titleA": "Ban",
+    "titleB": "cada",
+    "subtitle": "Meus próprios apps, feitos para o dia a dia",
+    "footer": "Tudo aqui nasceu de necessidade e de capricho.",
+    "launch": "Abrir o app",
+    "technical": "Detalhes técnicos",
+    "techCore": "Base técnica",
+    "capabilities": "O que faz",
+    "logoAlt": "Logo do {title}",
+    "postmark": "FEITO À MÃO"
+  },
+  "experience": {
+    "seoTitle": "Carreira",
+    "ogTitle": "Trajetória Profissional",
+    "description": "A trajetória de Carolina Ribeiro Oliveira, de estagiária de frontend a Engenheira de Software de IA no iFood, passando por BizCapital, Andela e LettrLabs.",
+    "ogDescription": "Conheça a trajetória de Carolina Ribeiro Oliveira, da integração com o Pix da BizCapital no lançamento à engenharia de IA no iFood.",
+    "srTitle": "Experiência Profissional e ",
+    "titleA": "Trajet",
+    "titleB": "ória",
+    "subtitle": "Um registro vivo de crescimento profissional",
+    "toBeContinued": "Continua...",
+    "occupation": "{role} na {company} ({year})"
+  },
+  "about": {
+    "peel": "Clique para",
+    "peel2": "puxar...",
+    "openAria": "Abrir a seção Sobre mim",
+    "closeAria": "Fechar a seção Sobre mim",
+    "foldBack": "Dobrar de volta",
+    "title": "Prazer em te conhecer.",
+    "journey": "A Jornada",
+    "journeyText": "Caí no mundo do código quase por acaso, mas sempre fui movida pela vontade de criar. Seja pintura, desenho ou software, para mim construir coisas, físicas ou digitais, é o que faz sentido. Por isso sigo criando meus próprios apps: pequenas ferramentas para problemas que eu realmente tenho.",
+    "core": "A Essência",
+    "coreText": "Transparência é a base de como eu trabalho e vivo, e começa pela comunicação. Sou aberta por natureza e valorizo conversas honestas nos dois sentidos. Também acredito que o óbvio precisa ser dito: é no que não se fala que os mal-entendidos crescem.",
+    "stack": "A Stack",
+    "stackText": "React, TypeScript, Python, Kotlin e o que mais o desafio pedir.",
+    "beyond": "Longe da Tela",
+    "beyondText": "Longe do teclado, busco uma vida tranquila, embora meus cinco pets garantam que ela nunca fique silenciosa demais. O resto do tempo vai para quebra-cabeças e arte em todas as formas que eu encontro."
+  }
+}

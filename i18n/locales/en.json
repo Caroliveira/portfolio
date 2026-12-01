@@ -1,0 +1,66 @@
+{
+  "common": {
+    "backToDesk": "Back to Desk",
+    "backToTop": "Back to Top",
+    "toTop": "to top",
+    "switchLang": "Leia em português",
+    "switchLangAria": "Ler esta página em português"
+  },
+  "home": {
+    "sayHello": "Say hello!",
+    "workbench": "Workbench",
+    "workbenchNote": "Apps I designed, built and actually use",
+    "live": "Live",
+    "exploreWork": "Explore the apps",
+    "viewProjectsAria": "View my apps",
+    "career": "Day job",
+    "careerLine": "Building multi-agent AI systems at iFood, after 7+ years shipping frontend, backend and mobile for fintech, startups and international teams.",
+    "unfoldTimeline": "Unfold the timeline",
+    "viewTrajectoryAria": "View professional trajectory"
+  },
+  "projects": {
+    "seoTitle": "Apps",
+    "ogTitle": "Apps built by",
+    "description": "Apps built by Carolina Ribeiro Oliveira: Trem que Sorteia, a Secret Santa that runs on WhatsApp; Itinera, an AI trip planner built around real travel times; and Nudge, a mobile-first habit tracker.",
+    "ogDescription": "Explore the workbench of Carolina Ribeiro Oliveira: her own apps, from idea to production.",
+    "srTitle": "Apps by Carolina Ribeiro Oliveira - ",
+    "titleA": "Work",
+    "titleB": "bench",
+    "subtitle": "My own apps, built for everyday life",
+    "footer": "Everything here is a product of necessity and craft.",
+    "launch": "Launch Platform",
+    "technical": "Technical Details",
+    "techCore": "Technical Core",
+    "capabilities": "Capabilities",
+    "logoAlt": "{title} logo",
+    "postmark": "ORIGINAL CRAFT"
+  },
+  "experience": {
+    "seoTitle": "Experience",
+    "ogTitle": "Professional Trajectory",
+    "description": "The career path of Carolina Ribeiro Oliveira, from frontend intern to AI Software Engineer at iFood, with stops at BizCapital, Andela and LettrLabs.",
+    "ogDescription": "Explore the career path of Carolina Ribeiro Oliveira, from building BizCapital's Pix integration at launch to AI Engineering at iFood.",
+    "srTitle": "Professional Experience & ",
+    "titleA": "Trajec",
+    "titleB": "tory",
+    "subtitle": "A living record of professional growth",
+    "toBeContinued": "To be continued...",
+    "occupation": "{role} at {company} ({year})"
+  },
+  "about": {
+    "peel": "Click to",
+    "peel2": "peel me...",
+    "openAria": "Open About Me section",
+    "closeAria": "Close About Me section",
+    "foldBack": "Fold back",
+    "title": "Nice to meet you.",
+    "journey": "The Journey",
+    "journeyText": "I fell into the world of code almost by accident, but I have always been driven by the need to create. Whether it's painting, drawing, or software, for me, building things, physical or digital, is what makes sense. That's why I keep building my own apps: small tools for problems I actually have.",
+    "core": "The Core",
+    "coreText": "Transparency is the foundation of how I work and live, and it starts with communication. I'm open by nature and I value honest conversations in both directions. I also believe the obvious needs to be said: what goes unspoken is where misunderstandings grow.",
+    "stack": "The Stack",
+    "stackText": "React, TypeScript, Python, Kotlin, and whatever the challenge requires.",
+    "beyond": "Beyond the Screen",
+    "beyondText": "Away from the keyboard, I chase a calm life, though my five pets make sure it never gets too quiet. The rest of my time goes to puzzles and art in every form I can find."
+  }
+}

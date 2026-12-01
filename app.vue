@@ -1,14 +1,12 @@
 <script setup lang="ts">
-const route = useRoute()
-const { public: { siteUrl } } = useRuntimeConfig()
-const canonicalUrl = computed(() => `${siteUrl}${route.path === '/' ? '/' : route.path.replace(/\/$/, '')}`)
+// Sets <html lang>, the canonical URL, hreflang alternates and og:locale for the current language.
+const i18nHead = useLocaleHead({ seo: true })
 
-useHead({
-  link: [{ rel: 'canonical', href: canonicalUrl }]
-})
-useSeoMeta({
-  ogUrl: canonicalUrl
-})
+useHead(() => ({
+  htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang },
+  link: [...(i18nHead.value.link || [])],
+  meta: [...(i18nHead.value.meta || [])]
+}))
 </script>
 
 <template>

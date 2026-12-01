@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 
 const isOpen = defineModel<boolean>({ default: false })
+const { t } = useI18n()
 const isHovered = ref(false)
 const closeButtonRef = ref<HTMLButtonElement | null>(null)
 const openButtonRef = ref<HTMLButtonElement | null>(null)
@@ -51,10 +52,10 @@ onUnmounted(() => {
       @click="isOpen = true"
       @mouseenter="isHovered = true"
       @mouseleave="isHovered = false"
-      aria-label="Open About Me section"
+      :aria-label="t('about.openAria')"
       :aria-expanded="isOpen"
     >
-      Click to<br />peel me...
+      {{ t('about.peel') }}<br />{{ t('about.peel2') }}
     </PageCorner>
 
     <!-- The Hidden Layer -->
@@ -82,13 +83,13 @@ onUnmounted(() => {
           ref="closeButtonRef"
           side="left"
           @click="isOpen = false"
-          aria-label="Close About Me section"
-        >Fold back</PageCorner>
+          :aria-label="t('about.closeAria')"
+        >{{ t('about.foldBack') }}</PageCorner>
 
         <div class="max-w-5xl relative w-full m-auto transition-opacity duration-1000 ease-out z-10" :class="isOpen ? 'opacity-100 delay-300' : 'opacity-0'">
           
           <h2 id="about-title" class="text-5xl md:text-7xl font-handwriting tracking-tighter mb-12 relative z-10 text-moss-dark mix-blend-multiply">
-            Nice to meet you.
+            {{ t('about.title') }}
           </h2>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 relative z-10">
@@ -96,30 +97,30 @@ onUnmounted(() => {
             <div class="relative">
               <div class="absolute -left-6 top-0 bottom-0 w-px bg-ink/10"></div>
               
-              <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">The Journey</h2>
+              <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">{{ t('about.journey') }}</h2>
               <p class="font-serif text-xl md:text-2xl leading-relaxed text-ink/90 mb-10 mix-blend-multiply">
-                I fell into the world of code almost by accident, but I have always been driven by the need to create. Whether it's painting, drawing, or software—for me, building things, physical or digital, is what makes sense.
+                {{ t('about.journeyText') }}
               </p>
 
-              <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">The Core</h2>
+              <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">{{ t('about.core') }}</h2>
               <p class="font-serif text-lg leading-relaxed text-ink/90 mix-blend-multiply">
-                Transparency is the foundation of how I work and live, and it starts with communication. I'm open by nature and I value honest conversations in both directions. I also believe the obvious needs to be said: what goes unspoken is where misunderstandings grow.
+                {{ t('about.coreText') }}
               </p>
             </div>
             
             <div class="relative flex flex-col justify-between">
               <div>
                 <div class="absolute -left-6 top-0 bottom-0 w-px bg-ink/10 hidden md:block"></div>
-                <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">The Stack</h2>
+                <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">{{ t('about.stack') }}</h2>
                 <p class="font-handwriting text-3xl md:text-4xl text-ink leading-relaxed -rotate-1 mix-blend-multiply">
-                  React, TypeScript, Python, Kotlin, and whatever the challenge requires.
+                  {{ t('about.stackText') }}
                 </p>
               </div>
               
               <div class="mt-12 md:mt-0">
-                <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">Beyond the Screen</h2>
+                <h2 class="text-[10px] font-black uppercase tracking-[0.3em] text-ink/70 mb-6">{{ t('about.beyond') }}</h2>
                 <p class="font-serif text-lg leading-relaxed text-ink/90 mix-blend-multiply">
-                  Away from the keyboard, I chase a calm life, though my five pets make sure it never gets too quiet. The rest of my time goes to puzzles and art in every form I can find.
+                  {{ t('about.beyondText') }}
                 </p>
               </div>
             </div>

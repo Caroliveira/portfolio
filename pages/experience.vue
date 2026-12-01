@@ -1,57 +1,63 @@
 <script setup lang="ts">
 const { bio, experience, siteUrl, personSchema } = usePortfolio()
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 useSeoMeta({
-  title: `Experience | ${bio.name}`,
-  ogTitle: `Professional Trajectory | ${bio.name}`,
-  description: `The career path of ${bio.name}, from frontend intern to AI Software Engineer at iFood, with stops at BizCapital, Andela and LettrLabs.`,
-  ogDescription: `Explore the career path of ${bio.name}, from building BizCapital's Pix integration at launch to AI Engineering at iFood.`,
+  title: () => `${t('experience.seoTitle')} | ${bio.value.name}`,
+  ogTitle: () => `${t('experience.ogTitle')} | ${bio.value.name}`,
+  description: () => t('experience.description'),
+  ogDescription: () => t('experience.ogDescription'),
 })
 
-useHead({
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
-        url: `${siteUrl}/experience`,
+        url: `${siteUrl}${localePath('/experience')}`,
         mainEntity: {
-          ...personSchema,
-          hasOccupation: experience
-            .filter(exp => exp.company !== 'University')
+          ...personSchema.value,
+          hasOccupation: experience.value
+            .slice(1) // the first entry is university, not a job
             .map(exp => ({
               '@type': 'Occupation',
               name: exp.role,
-              description: `${exp.role} at ${exp.company} (${exp.year})`
+              description: t('experience.occupation', { role: exp.role, company: exp.company, year: exp.year })
             }))
         }
       })
     }
   ]
-})
+}))
 </script>
 
 <template>
   <div class="min-h-screen bg-paper-base text-ink relative font-serif overflow-x-hidden p-4 md:p-20">
     <!-- Back Navigation - Now Absolute (Scrolls away) -->
     <NuxtLink 
-      to="/" 
+      :to="localePath('/')" 
       class="absolute top-8 left-8 z-50 group flex items-center gap-2 font-handwriting text-2xl text-ink/40 hover:text-terra-orange transition-colors duration-300"
     >
       <span class="text-3xl group-hover:-translate-x-1 transition-transform duration-300" aria-hidden="true">&larr;</span>
-      <span>Back to Desk</span>
+      <span>{{ t('common.backToDesk') }}</span>
     </NuxtLink>
+
+    <div class="absolute top-9 right-8 z-50">
+      <LangSwitch />
+    </div>
 
     <BackToTop />
 
     <div class="max-w-6xl mx-auto relative">
       <header class="mb-24 md:mb-32 text-center relative z-20 pt-16 md:pt-0">
         <h1 class="text-5xl sm:text-6xl md:text-9xl font-black uppercase tracking-tighter mix-blend-multiply mb-4 animate-in fade-in slide-in-from-top-12 duration-1000">
-          <span class="sr-only">Professional Experience & </span>Trajec<span class="text-terra-orange">tory</span>
+          <span class="sr-only">{{ t('experience.srTitle') }}</span>{{ t('experience.titleA') }}<span class="text-terra-orange">{{ t('experience.titleB') }}</span>
         </h1>
         <p class="font-handwriting text-2xl md:text-3xl text-ink/60 -rotate-2 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300">
-          A living record of professional growth
+          {{ t('experience.subtitle') }}
         </p>
       </header>
 
@@ -79,7 +85,7 @@ useHead({
       <footer class="mt-60 text-center pb-40">
         <div class="relative inline-block">
           <p class="font-handwriting text-4xl text-terra-rust opacity-80 rotate-2 animate-bounce">
-            To be continued...
+            {{ t('experience.toBeContinued') }}
           </p>
           <div class="absolute -bottom-4 left-0 w-full h-1 bg-terra-rust/20 rotate-[-1deg] ink-bleed"></div>
         </div>

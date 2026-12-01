@@ -1,32 +1,38 @@
 <script setup lang="ts">
+import { CONTACT_EMAIL } from '~/composables/usePortfolio'
+
 const { bio, projects, experience, siteUrl, personSchema } = usePortfolio()
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 useSeoMeta({
-  title: `${bio.name} | ${bio.title}`,
-  ogTitle: `${bio.name} | ${bio.title}`,
-  description: bio.philosophy,
-  ogDescription: bio.philosophy,
+  title: () => `${bio.value.name} | ${bio.value.title}`,
+  ogTitle: () => `${bio.value.name} | ${bio.value.title}`,
+  description: () => bio.value.philosophy,
+  ogDescription: () => bio.value.philosophy,
 })
 
-useHead({
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
-        url: `${siteUrl}/`,
-        mainEntity: personSchema
+        url: `${siteUrl}${localePath('/')}`,
+        mainEntity: personSchema.value
       })
     }
   ]
-})
+}))
 
 const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/Caroliveira', target: '_blank', classes: 'rotate-[-3deg] hover:rotate-[2deg] hover:text-terra-orange hover:border-terra-orange/30' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/carolina-ribeiro-oliveira', target: '_blank', classes: 'rotate-[2deg] hover:rotate-[-2deg] hover:text-watercolor-ochre hover:border-watercolor-ochre/50' },
-  { name: 'Email', url: 'mailto:linaribeirooliveira@gmail.com', target: '_self', classes: 'rotate-[-1deg] hover:rotate-[3deg] hover:text-terra-rust hover:border-terra-rust/30' }
+  { name: 'Email', url: `mailto:${CONTACT_EMAIL}`, target: '_self', classes: 'rotate-[-1deg] hover:rotate-[3deg] hover:text-terra-rust hover:border-terra-rust/30' }
 ]
+
+const currentRole = computed(() => experience.value[experience.value.length - 1])
 
 const isAboutOpen = ref(false)
 </script>
@@ -48,10 +54,13 @@ const isAboutOpen = ref(false)
         </svg>
       </div>
 
-      <div class="max-w-5xl mx-auto relative z-10 px-6 py-20">
+      <div class="max-w-5xl mx-auto relative z-10 px-6 pt-32 pb-20 md:py-20">
         <header class="mb-24 flex flex-col items-start border-b border-ink/10 pb-12">
-          <div class="inline-block p-2 px-4 bg-terra-orange text-white font-black text-sm tracking-widest uppercase mb-6 rotate-[-2deg] shadow-lg ink-bleed-text">
-            LINAOLIVEIRA.DEV
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-6">
+            <div class="inline-block p-2 px-4 bg-terra-orange text-white font-black text-sm tracking-widest uppercase rotate-[-2deg] shadow-lg ink-bleed-text">
+              LINAOLIVEIRA.DEV
+            </div>
+            <LangSwitch />
           </div>
           <h1 class="text-5xl md:text-8xl font-black leading-none tracking-tighter uppercase mb-6 mix-blend-multiply">
             <span class="sr-only">{{ bio.name }}, {{ bio.title }}: </span>
@@ -63,7 +72,7 @@ const isAboutOpen = ref(false)
           </p>
           
           <div class="flex flex-wrap items-center gap-4 mt-8 relative">
-            <span class="font-handwriting text-2xl text-terra-rust -rotate-3 mr-2 mix-blend-multiply">Say hello! &rarr;</span>
+            <span class="font-handwriting text-2xl text-terra-rust -rotate-3 mr-2 mix-blend-multiply">{{ t('home.sayHello') }} &rarr;</span>
             
             <a v-for="link in socialLinks" :key="link.name" 
                :href="link.url" :target="link.target" 
@@ -75,33 +84,50 @@ const isAboutOpen = ref(false)
           </div>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          <NuxtLink to="/projects" 
-                    class="block relative group transition-all duration-500 hover:-translate-y-2 hover:rotate-[1deg] cursor-pointer"
-                    aria-label="View featured projects">
-            <PaperCard>
-              <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-12 opacity-40 mix-blend-multiply text-moss-dark">Workbench</h2>
-              <div v-for="project in projects?.slice(0, 3)" :key="project.id" class="border-b border-ink/10 pb-6 mix-blend-multiply">
-                <h3 class="text-2xl md:text-3xl font-black tracking-tight text-moss-dark">{{ project.title }}</h3>
-                <p class="text-base font-medium opacity-80 mt-2 text-ink-light">{{ project.summary }}</p>
+        <div class="space-y-16 lg:space-y-20">
+          <NuxtLink :to="localePath('/projects')"
+                    class="block relative group transition-all duration-500 hover:-translate-y-2 hover:rotate-[0.5deg] cursor-pointer"
+                    :aria-label="t('home.viewProjectsAria')">
+            <PaperCard class="min-h-0">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-10 md:mb-12">
+                <h2 class="text-sm font-black uppercase tracking-[0.3em] opacity-40 mix-blend-multiply text-moss-dark">{{ t('home.workbench') }}</h2>
+                <p class="font-handwriting text-xl md:text-2xl text-terra-rust -rotate-1 mix-blend-multiply">{{ t('home.workbenchNote') }}</p>
               </div>
-              
-              <span class="text-xs uppercase font-black tracking-[0.3em] text-moss-light group-hover:underline underline-offset-8 decoration-wavy mix-blend-multiply mt-auto">Explore Work &rarr;</span>
+
+              <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-10">
+                <li v-for="(project, i) in projects" :key="project.id" class="flex flex-col gap-4 border-b md:border-b-0 md:border-r last:border-0 border-ink/10 pb-8 md:pb-0 md:pr-8 mix-blend-multiply">
+                  <div class="flex items-center gap-4">
+                    <div class="shrink-0 w-14 h-14 bg-white p-2 shadow-md flex items-center justify-center stamp-edge transition-transform duration-700"
+                         :class="i % 2 === 0 ? 'rotate-[3deg] group-hover:rotate-[-2deg]' : 'rotate-[-3deg] group-hover:rotate-[2deg]'">
+                      <img :src="project.logo" alt="" width="40" height="40" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply" />
+                    </div>
+                    <div>
+                      <h3 class="text-2xl md:text-[1.7rem] font-black tracking-tight text-moss-dark leading-none">{{ project.title }}</h3>
+                      <span v-if="project.links.demo !== '#'" class="inline-flex items-center gap-1.5 mt-2 text-[10px] font-black uppercase tracking-[0.2em] text-moss-light">
+                        <span class="w-1.5 h-1.5 rounded-full bg-terra-orange" aria-hidden="true"></span>{{ t('home.live') }}
+                      </span>
+                    </div>
+                  </div>
+                  <p class="text-base font-medium opacity-80 text-ink-light">{{ project.summary }}</p>
+                </li>
+              </ul>
+
+              <span class="text-xs uppercase font-black tracking-[0.3em] text-moss-light group-hover:underline underline-offset-8 decoration-wavy mix-blend-multiply mt-auto group-hover:text-terra-orange transition-colors">{{ t('home.exploreWork') }} &rarr;</span>
             </PaperCard>
           </NuxtLink>
 
-          <NuxtLink to="/experience" 
-                    class="block relative group transition-all duration-500 hover:-translate-y-2 hover:-rotate-[1deg] cursor-pointer mt-12 lg:mt-0"
-                    aria-label="View professional trajectory">
-            <PaperCard>
-              <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-12 opacity-40 mix-blend-multiply">Trajectory</h2>
-              <div v-for="exp in experience?.slice().reverse().slice(0, 3)" :key="exp.company" class="border-b border-ink/10 pb-6 mix-blend-multiply group/item">
-                <span class="text-sm font-handwriting text-moss-dark block mb-1 font-bold group-hover/item:text-terra-orange transition-colors">{{ exp.year }}</span>
-                <h3 class="text-xl font-black uppercase text-moss-dark">{{ exp.role }}</h3>
-                <p class="text-[10px] uppercase tracking-widest text-ink-light opacity-80">{{ exp.company }}</p>
+          <NuxtLink :to="localePath('/experience')"
+                    class="block relative group transition-all duration-500 hover:-translate-y-1 hover:-rotate-[0.5deg] cursor-pointer lg:w-2/3 lg:ml-auto"
+                    :aria-label="t('home.viewTrajectoryAria')">
+            <PaperCard class="min-h-0 md:p-10">
+              <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-6 opacity-40 mix-blend-multiply">{{ t('home.career') }}</h2>
+              <div class="mix-blend-multiply mb-6">
+                <span class="text-sm font-handwriting text-moss-dark block mb-1 font-bold group-hover:text-terra-orange transition-colors">{{ currentRole.year }}</span>
+                <h3 class="text-xl font-black uppercase text-moss-dark">{{ currentRole.role }}</h3>
+                <p class="text-[10px] uppercase tracking-widest text-ink-light opacity-80">{{ currentRole.company }}</p>
+                <p class="text-base font-medium opacity-80 mt-3 text-ink-light max-w-xl">{{ t('home.careerLine') }}</p>
               </div>
-              
-              <span class="text-xs uppercase font-black tracking-[0.3em] text-moss-light group-hover:underline underline-offset-8 decoration-wavy mix-blend-multiply mt-auto group-hover:text-terra-orange transition-colors">Unfold Timeline &rarr;</span>
+              <span class="text-xs uppercase font-black tracking-[0.3em] text-moss-light group-hover:underline underline-offset-8 decoration-wavy mix-blend-multiply mt-auto group-hover:text-terra-orange transition-colors">{{ t('home.unfoldTimeline') }} &rarr;</span>
             </PaperCard>
           </NuxtLink>
         </div>

@@ -5,15 +5,13 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'theme-fade', mode: 'out-in' },
     head: {
-      htmlAttrs: { lang: 'en' },
       title: 'Carolina Ribeiro Oliveira | Software Engineer',
       meta: [
-        { name: 'description', content: 'Software Engineer bridging frontend precision and AI engineering to build products that put people first.' },
+        { name: 'description', content: 'I build my own apps for everyday problems, from a Secret Santa that runs on WhatsApp to an AI trip planner. Software Engineer, frontend and AI.' },
         { name: 'author', content: 'Carolina Ribeiro Oliveira' },
         { name: 'theme-color', content: '#EBE7DE' },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Lina Oliveira' },
-        { property: 'og:locale', content: 'en_US' },
         { property: 'og:image', content: `${siteUrl}/og-image.jpg` },
         { property: 'og:image:type', content: 'image/jpeg' },
         { property: 'og:image:width', content: '1200' },
@@ -46,13 +44,23 @@ export default defineNuxtConfig({
       // Emit /projects.html instead of /projects/index.html so the host serves
       // /projects directly, matching the canonical URLs (no trailing-slash redirect).
       autoSubfolderIndex: false,
-      routes: ['/sitemap.xml']
+      routes: ['/', '/pt', '/sitemap.xml']
     }
   },
   runtimeConfig: {
     public: { siteUrl }
   },
-  modules: ['@nuxtjs/tailwindcss', '@nuxt/fonts'],
+  i18n: {
+    baseUrl: siteUrl,
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'pt', language: 'pt-BR', name: 'Português', file: 'pt.json' }
+    ]
+  },
+  modules: ['@nuxtjs/tailwindcss', '@nuxt/fonts', '@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true }

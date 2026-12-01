@@ -5,6 +5,8 @@ defineProps<{
   project: Project
   index: number
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -25,7 +27,7 @@ defineProps<{
             <div class="flex items-center gap-3 sm:gap-4 mb-2 md:block">
               <!-- Mobile stamp: same as the desktop one, which sits in the right column that stacks below on phones -->
               <div class="md:hidden flex shrink-0 w-14 h-14 sm:w-16 sm:h-16 bg-white p-2 shadow-md rotate-[3deg] group-hover:rotate-[-2deg] transition-transform duration-700 items-center justify-center stamp-edge">
-                <img :src="project.logo" :alt="`${project.title} logo`" width="48" height="48" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply" />
+                <img :src="project.logo" :alt="t('projects.logoAlt', { title: project.title })" width="48" height="48" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply" />
               </div>
               <h3 class="text-[2.5rem] sm:text-5xl md:text-7xl font-black uppercase tracking-tighter text-ink md:mb-2 mix-blend-multiply group-hover:text-terra-orange transition-colors duration-500 leading-none">
                 {{ project.title }}
@@ -39,7 +41,7 @@ defineProps<{
           <div class="space-y-8 md:space-y-12 flex-grow">
             <div class="relative">
               <p class="font-handwriting text-xl md:text-2xl text-ink/80 leading-relaxed max-w-xl">
-                "{{ project.description }}"
+                &ldquo;{{ project.description }}&rdquo;
               </p>
             </div>
 
@@ -53,7 +55,7 @@ defineProps<{
                   class="group/link flex items-center gap-3 font-black uppercase tracking-[0.2em] text-xs md:text-sm hover:text-terra-orange transition-colors"
                 >
                   <span class="w-10 h-[1px] bg-ink/30 group-hover/link:bg-terra-orange transition-colors"></span>
-                  Launch Platform
+                  {{ t('projects.launch') }}
                 </a>
                 <span v-if="project.status" class="font-handwriting text-lg md:text-xl text-terra-rust opacity-70 ml-12">
                   ({{ project.status }})
@@ -68,7 +70,7 @@ defineProps<{
                 class="group/link flex items-center gap-3 font-black uppercase tracking-[0.2em] text-xs md:text-sm hover:text-terra-orange transition-colors"
               >
                 <span class="w-10 h-[1px] bg-ink/30 group-hover/link:bg-terra-orange transition-colors"></span>
-                Technical Details
+                {{ t('projects.technical') }}
               </a>
             </div>
           </div>
@@ -76,7 +78,7 @@ defineProps<{
           <!-- Subtle Postmark decoration -->
           <div class="absolute bottom-12 left-12 w-24 h-24 border-2 border-ink/5 rounded-full flex items-center justify-center -rotate-12 pointer-events-none opacity-40">
              <div class="text-[8px] font-black uppercase tracking-tighter text-ink/20 text-center">
-               ORIGINAL CRAFT<br/>LINA © {{ new Date().getFullYear() }}
+               {{ t('projects.postmark') }}<br/>LINA © {{ new Date().getFullYear() }}
              </div>
           </div>
 
@@ -92,7 +94,7 @@ defineProps<{
           
           <!-- STAMP: The Project Logo -->
           <div class="hidden md:flex absolute top-8 right-8 w-24 h-24 md:w-28 md:h-28 bg-white p-3 shadow-md rotate-[3deg] group-hover:rotate-[-2deg] transition-transform duration-700 z-20 items-center justify-center stamp-edge">
-             <img :src="project.logo" :alt="`${project.title} logo`" width="88" height="88" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply" />
+             <img :src="project.logo" :alt="t('projects.logoAlt', { title: project.title })" width="88" height="88" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply" />
              
              <!-- Cancellation Mark (Postmark) -->
              <div class="absolute -top-4 -left-4 w-16 h-16 pointer-events-none opacity-20">
@@ -107,7 +109,7 @@ defineProps<{
           <!-- Address Lines (Tech & Features) -->
           <div class="mt-12 md:mt-32 space-y-12">
             <div>
-              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/30 mb-6 border-b border-ink/10 pb-2">Technical Core</h4>
+              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/30 mb-6 border-b border-ink/10 pb-2">{{ t('projects.techCore') }}</h4>
               <div class="flex flex-wrap gap-2">
                 <span v-for="tag in project.tech" :key="tag" class="text-xs font-black uppercase tracking-widest border border-ink/10 px-2 py-0.5 bg-white/50">
                   {{ tag }}
@@ -116,7 +118,7 @@ defineProps<{
             </div>
 
             <div>
-              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/30 mb-6 border-b border-ink/10 pb-2">Capabilities</h4>
+              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/30 mb-6 border-b border-ink/10 pb-2">{{ t('projects.capabilities') }}</h4>
               <ul class="space-y-3">
                 <li v-for="feature in project.features" :key="feature" class="text-sm font-medium text-ink/70 flex items-start gap-3">
                   <span class="w-1.5 h-1.5 rounded-full bg-terra-orange/30 mt-1 flex-shrink-0"></span>

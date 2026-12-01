@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const showBackToTop = ref(false)
+const { t } = useI18n()
 
 const handleScroll = () => {
   showBackToTop.value = window.scrollY > 400
@@ -24,7 +25,7 @@ onUnmounted(() => {
       v-if="showBackToTop"
       @click="scrollToTop" 
       class="fixed bottom-12 right-12 z-50 group flex flex-col items-center gap-1"
-      aria-label="Back to Top"
+      :aria-label="t('common.backToTop')"
     >
       <div class="relative w-14 h-14 md:w-20 md:h-20 flex items-center justify-center">
         <!-- Main Ink Stain (Irregular organic shape) -->
@@ -48,7 +49,7 @@ onUnmounted(() => {
         </svg>
       </div>
       <p class="hidden md:block font-handwriting text-xl text-ink/30 group-hover:text-terra-orange group-hover:opacity-100 transition-all duration-300 -rotate-3 group-hover:rotate-0">
-        to top
+        {{ t('common.toTop') }}
       </p>
     </button>
   </Transition>

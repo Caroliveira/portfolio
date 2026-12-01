@@ -1,22 +1,24 @@
 <script setup lang="ts">
 const { bio, projects, siteUrl, personId } = usePortfolio()
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 useSeoMeta({
-  title: `Projects | ${bio.name}`,
-  ogTitle: `Engineering Projects | ${bio.name}`,
-  description: `Personal projects by ${bio.name}: Nudge, a mobile-first habit tracker, and Itinera, an AI-assisted trip planner built around real travel times.`,
-  ogDescription: `Explore the workbench of ${bio.name}, featuring Frontend and AI Engineering projects.`,
+  title: () => `${t('projects.seoTitle')} | ${bio.value.name}`,
+  ogTitle: () => `${t('projects.ogTitle')} ${bio.value.name}`,
+  description: () => t('projects.description'),
+  ogDescription: () => t('projects.ogDescription'),
 })
 
-useHead({
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        url: `${siteUrl}/projects`,
-        itemListElement: projects.map((p, i) => ({
+        url: `${siteUrl}${localePath('/projects')}`,
+        itemListElement: projects.value.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           item: {
@@ -35,29 +37,33 @@ useHead({
       })
     }
   ]
-})
+}))
 </script>
 
 <template>
   <div class="min-h-screen bg-paper-base text-ink relative font-serif overflow-x-hidden px-2 md:px-20 py-10 md:py-20">
     <!-- Back Navigation -->
     <NuxtLink 
-      to="/" 
+      :to="localePath('/')" 
       class="absolute top-8 left-8 z-50 group flex items-center gap-2 font-handwriting text-2xl text-ink/40 hover:text-terra-orange transition-colors duration-300"
     >
       <span class="text-3xl group-hover:-translate-x-1 transition-transform duration-300" aria-hidden="true">&larr;</span>
-      <span>Back to Desk</span>
+      <span>{{ t('common.backToDesk') }}</span>
     </NuxtLink>
+
+    <div class="absolute top-9 right-8 z-50">
+      <LangSwitch />
+    </div>
 
     <BackToTop />
 
     <div class="max-w-7xl mx-auto relative">
       <header class="mb-16 md:mb-24 text-center relative z-20 pt-16 md:pt-0">
         <h1 class="text-5xl sm:text-6xl md:text-9xl font-black uppercase tracking-tighter mix-blend-multiply mb-4 animate-in fade-in slide-in-from-top-12">
-          <span class="sr-only">Software Engineering Portfolio - </span>Work<span class="text-terra-orange">bench</span>
+          <span class="sr-only">{{ t('projects.srTitle') }}</span>{{ t('projects.titleA') }}<span class="text-terra-orange">{{ t('projects.titleB') }}</span>
         </h1>
         <p class="font-handwriting text-2xl md:text-4xl text-ink/60 -rotate-1 animate-in fade-in slide-in-from-bottom-8 delay-300">
-          Personal projects, built for my own everyday life
+          {{ t('projects.subtitle') }}
         </p>
       </header>
 
@@ -72,7 +78,7 @@ useHead({
 
       <footer class="text-center pb-40 opacity-40">
         <p class="font-handwriting text-2xl italic">
-          Everything here is a product of necessity and craft.
+          {{ t('projects.footer') }}
         </p>
       </footer>
     </div>
