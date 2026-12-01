@@ -8,7 +8,6 @@
   },
   "home": {
     "sayHello": "Say hello!",
-    "workbench": "Workbench",
     "workbenchNote": "Apps I designed, built and actually use",
     "live": "Live",
     "exploreWork": "Explore the apps",
@@ -16,7 +15,15 @@
     "career": "Day job",
     "careerLine": "Building multi-agent AI systems at iFood, after 7+ years shipping frontend, backend and mobile for fintech, startups and international teams.",
     "unfoldTimeline": "Unfold the timeline",
-    "viewTrajectoryAria": "View professional trajectory"
+    "viewTrajectoryAria": "View professional trajectory",
+    "heroA": "Fresh off the",
+    "heroB": "workbench.",
+    "heroC": "",
+    "heroText": "I build my own apps, one everyday problem at a time.",
+    "featuredTag": "Just shipped",
+    "openApp": "Open the app",
+    "allApps": "See all apps",
+    "moreFromWorkbench": "More from the workbench"
   },
   "projects": {
     "seoTitle": "Apps",

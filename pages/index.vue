@@ -35,6 +35,9 @@ const socialLinks = [
 const currentRole = computed(() => experience.value[experience.value.length - 1])
 
 const isAboutOpen = ref(false)
+
+// The first project is featured in the hero; the workbench card lists the rest.
+const otherProjects = computed(() => projects.value.slice(1))
 </script>
 
 <template>
@@ -62,15 +65,8 @@ const isAboutOpen = ref(false)
             </div>
             <LangSwitch />
           </div>
-          <h1 class="text-5xl md:text-8xl font-black leading-none tracking-tighter uppercase mb-6 mix-blend-multiply">
-            <span class="sr-only">{{ bio.name }}, {{ bio.title }}: </span>
-            Craft<br/>
-            <span class="text-terra-orange">&</span> Code
-          </h1>
-          <p class="text-xl md:text-2xl font-handwriting max-w-2xl leading-snug text-ink -rotate-1 mb-8 mix-blend-multiply">
-            {{ bio.philosophy }}
-          </p>
-          
+          <HeroFeatured />
+
           <div class="flex flex-wrap items-center gap-4 mt-8 relative">
             <span class="font-handwriting text-2xl text-terra-rust -rotate-3 mr-2 mix-blend-multiply">{{ t('home.sayHello') }} &rarr;</span>
             
@@ -90,12 +86,12 @@ const isAboutOpen = ref(false)
                     :aria-label="t('home.viewProjectsAria')">
             <PaperCard class="min-h-0">
               <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-10 md:mb-12">
-                <h2 class="text-sm font-black uppercase tracking-[0.3em] opacity-40 mix-blend-multiply text-moss-dark">{{ t('home.workbench') }}</h2>
+                <h2 class="text-sm font-black uppercase tracking-[0.3em] opacity-40 mix-blend-multiply text-moss-dark">{{ t('home.moreFromWorkbench') }}</h2>
                 <p class="font-handwriting text-xl md:text-2xl text-terra-rust -rotate-1 mix-blend-multiply">{{ t('home.workbenchNote') }}</p>
               </div>
 
-              <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-10">
-                <li v-for="(project, i) in projects" :key="project.id" class="flex flex-col gap-4 border-b md:border-b-0 md:border-r last:border-0 border-ink/10 pb-8 md:pb-0 md:pr-8 mix-blend-multiply">
+              <ul class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 mb-10">
+                <li v-for="(project, i) in otherProjects" :key="project.id" class="flex flex-col gap-4 border-b md:border-b-0 md:border-r last:border-0 border-ink/10 pb-8 md:pb-0 md:pr-8 mix-blend-multiply">
                   <div class="flex items-center gap-4">
                     <div class="shrink-0 w-14 h-14 bg-white p-2 shadow-md flex items-center justify-center stamp-edge transition-transform duration-700"
                          :class="i % 2 === 0 ? 'rotate-[3deg] group-hover:rotate-[-2deg]' : 'rotate-[-3deg] group-hover:rotate-[2deg]'">
@@ -133,6 +129,7 @@ const isAboutOpen = ref(false)
         </div>
       </div>
     </div>
+
   </div>
 </template>
 

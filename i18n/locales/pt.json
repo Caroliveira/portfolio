@@ -8,7 +8,6 @@
   },
   "home": {
     "sayHello": "Diga oi!",
-    "workbench": "Bancada",
     "workbenchNote": "Apps que eu idealizei, construí e uso de verdade",
     "live": "No ar",
     "exploreWork": "Conheça os apps",
@@ -16,7 +15,15 @@
     "career": "Trabalho fixo",
     "careerLine": "Construindo sistemas multiagentes de IA no iFood, depois de mais de 7 anos entregando frontend, backend e mobile em fintech, startups e times internacionais.",
     "unfoldTimeline": "Desdobrar a linha do tempo",
-    "viewTrajectoryAria": "Ver trajetória profissional"
+    "viewTrajectoryAria": "Ver trajetória profissional",
+    "heroA": "Tenho um",
+    "heroB": "trem",
+    "heroC": "pra te mostrar.",
+    "heroText": "Eu crio meus próprios apps, um problema do dia a dia por vez.",
+    "featuredTag": "Novo na bancada",
+    "openApp": "Abrir o app",
+    "allApps": "Ver todos os apps",
+    "moreFromWorkbench": "Mais da bancada"
   },
   "projects": {
     "seoTitle": "Apps",
