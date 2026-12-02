@@ -63,6 +63,15 @@ const projectBase = [
     platforms: 'Web'
   },
   {
+    id: 'kicume',
+    title: 'Kicumê?',
+    logo: '/assets/images/projects/kicume-logo.svg',
+    tech: ['React Router 8', 'React 19', 'Cloudflare Workers', 'D1 (SQLite)', 'Tailwind', 'Vitest', 'TWA'],
+    links: { demo: 'https://kicume.com/', github: '#' },
+    category: 'LifestyleApplication',
+    platforms: 'Web, Android'
+  },
+  {
     id: 'nudge',
     title: 'Nudge',
     logo: '/assets/images/projects/nudge-logo.png',
@@ -87,7 +96,7 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
         'Shared Gift Wish List',
         'E2E on Chrome, Safari, Firefox, Android & iPhone, WCAG 2.2 AA'
       ],
-      status: 'Interface in Portuguese · Coming soon to Play Store'
+      status: 'Interface in Portuguese · Android app coming soon to Play Store'
     },
     itinera: {
       tagline: 'Trips planned around real travel times.',
@@ -101,6 +110,18 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
       ],
       status: 'Interface in Portuguese'
     },
+    kicume: {
+      tagline: 'What to cook with what you already have.',
+      summary: 'Tell it what\'s in your fridge and it finds a real recipe, sent in by people who cook. No sign-up.',
+      description: 'The first version was a form that asked AI for recipes: nobody had tested them, and asking ChatGPT directly gave the same result. So I started over without AI. A single search box understands ingredients, dish type and time all mixed together ("chicken potato quick"), every recipe comes from someone who cooks and goes through moderation, ratings show what actually works, and a cook mode walks you through it step by step with the screen kept awake.',
+      features: [
+        'One Search for Ingredients, Dish Type & Time',
+        '"Kicumê?" Button: a Good Recipe for Right Now',
+        'Exact & Household Measures, Scalable Portions',
+        'Step-by-Step Cook Mode with Wake Lock'
+      ],
+      status: 'Interface in Portuguese'
+    },
     nudge: {
       tagline: 'Sustainable micro-habits.',
       summary: 'A mobile-first PWA designed to turn small recurring actions into sustainable habits.',
@@ -111,7 +132,7 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
         'Offline-First Support',
         'Internationalization (i18n)'
       ],
-      status: 'Coming soon to Play Store'
+      status: 'Android app coming soon to Play Store'
     }
   },
   pt: {
@@ -125,7 +146,7 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
         'Lista de Presentes Compartilhada',
         'E2E em Chrome, Safari, Firefox, Android e iPhone, WCAG 2.2 AA'
       ],
-      status: 'Em breve na Play Store'
+      status: 'App Android em breve na Play Store'
     },
     itinera: {
       tagline: 'Viagens planejadas com os tempos de deslocamento reais.',
@@ -138,6 +159,17 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
         'Reservas, Anotações e Anexos'
       ]
     },
+    kicume: {
+      tagline: 'O que cozinhar com o que você tem em casa.',
+      summary: 'Diz o que tem na geladeira e o app acha uma receita de verdade, enviada por quem cozinha. Sem cadastro.',
+      description: 'A primeira versão era um formulário que pedia receitas para a IA: ninguém tinha testado aquelas receitas, e perguntar direto ao ChatGPT dava no mesmo. Então recomecei do zero, sem IA. Um campo de busca só entende ingredientes, tipo de prato e tempo misturados ("frango batata rápido"), toda receita vem de quem cozinha e passa por moderação, as notas mostram o que funciona de verdade e o modo cozinhar guia passo a passo, com a tela sempre acesa.',
+      features: [
+        'Uma Busca para Ingredientes, Tipo de Prato e Tempo',
+        'Botão "Kicumê?": uma Receita Boa para Agora',
+        'Medidas Exatas e Caseiras, Porções Ajustáveis',
+        'Modo Cozinhar Passo a Passo com a Tela Acesa'
+      ]
+    },
     nudge: {
       tagline: 'Micro-hábitos sustentáveis.',
       summary: 'Um PWA mobile-first feito para transformar pequenas ações recorrentes em hábitos sustentáveis.',
@@ -148,7 +180,7 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
         'Funciona Offline',
         'Internacionalização (i18n)'
       ],
-      status: 'Em breve na Play Store'
+      status: 'App Android em breve na Play Store'
     }
   }
 }

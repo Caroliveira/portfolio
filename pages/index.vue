@@ -90,7 +90,7 @@ const otherProjects = computed(() => projects.value.slice(1))
                 <p class="font-handwriting text-xl md:text-2xl text-terra-rust -rotate-1 mix-blend-multiply">{{ t('home.workbenchNote') }}</p>
               </div>
 
-              <ul class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 mb-10">
+              <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-10">
                 <li v-for="(project, i) in otherProjects" :key="project.id" class="flex flex-col gap-4 border-b md:border-b-0 md:border-r last:border-0 border-ink/10 pb-8 md:pb-0 md:pr-8 mix-blend-multiply">
                   <div class="flex items-center gap-4">
                     <div class="shrink-0 w-14 h-14 bg-white p-2 shadow-md flex items-center justify-center stamp-edge transition-transform duration-700"

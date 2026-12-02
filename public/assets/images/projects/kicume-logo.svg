@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 12 68 104" role="img" aria-label="Interrogação do kicumê">
+  <path d="M42 45 C42 23 78 23 78 45 C78 56.5 60 57.5 60 63.5" fill="none" stroke="#161412" stroke-width="19" stroke-linecap="round"/>
+  <g transform="translate(60 95) scale(1.3) translate(-60 -93)">
+    <path d="M60 80 C70 79 77 85 76 93 C79 100 71 107 62 105 C53 108 44 102 45 94 C42 86 50 80 60 80Z" fill="#FFFFFF" stroke="#161412" stroke-width="3"/>
+    <circle cx="61" cy="93" r="6.5" fill="#F26B1D"/>
+  </g>
+</svg>
