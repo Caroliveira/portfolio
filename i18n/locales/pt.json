@@ -23,7 +23,11 @@
     "featuredTag": "Novo na bancada",
     "openApp": "Usar no navegador",
     "allApps": "Ver todos os apps",
-    "moreFromWorkbench": "Mais da bancada"
+    "moreFromWorkbench": "Mais da bancada",
+    "hireTag": "Sob encomenda",
+    "hireTitle": "Tem uma ideia de app?",
+    "hireText": "Crio sites, apps e ferramentas com IA para outras pessoas, da ideia até ir ao ar.",
+    "hireCta": "Me conta"
   },
   "projects": {
     "seoTitle": "Apps",
@@ -41,6 +45,25 @@
     "capabilities": "O que faz",
     "logoAlt": "Logo do {title}",
     "postmark": "FEITO À MÃO"
+  },
+  "hire": {
+    "tag": "Também faço sob encomenda",
+    "title": "Tem um problema que merecia um app?",
+    "text": "Eu também crio para outras pessoas: sites, apps e ferramentas com IA, da ideia até ir ao ar. Pego poucos projetos por vez. Me conta o que você precisa.",
+    "cta": "Enviar ideia",
+    "sending": "Enviando",
+    "name": "Seu nome",
+    "email": "Seu email",
+    "message": "O que você precisa, e para quem é?",
+    "details": "Prazo e orçamento",
+    "optional": "(opcional)",
+    "replyTime": "Costumo responder em até 3 dias.",
+    "privacy": "Uso seu email só para te responder.",
+    "orWrite": "Se preferir, escreva para",
+    "sentTitle": "Recebi sua ideia!",
+    "sentText": "Costumo responder em até 3 dias, no email que você informou.",
+    "tooMany": "Muitas mensagens em pouco tempo. Tente de novo mais tarde ou escreva para {email}.",
+    "failed": "Não consegui enviar agora. Seu texto continua aqui: tente de novo ou escreva para {email}."
   },
   "experience": {
     "seoTitle": "Carreira",

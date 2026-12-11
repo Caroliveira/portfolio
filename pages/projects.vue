@@ -76,6 +76,8 @@ useHead(() => ({
         />
       </div>
 
+      <HireMe />
+
       <footer class="text-center pb-40 opacity-40">
         <p class="font-handwriting text-2xl italic">
           {{ t('projects.footer') }}

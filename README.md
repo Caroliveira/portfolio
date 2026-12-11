@@ -20,3 +20,9 @@ npm run dev
 - `npm run build`: Builds the application for production.
 - `npm run preview`: Previews the production build locally.
 - `npm run generate`: Generates a static version of the site.
+
+## Contact form
+
+The form on the projects page posts to `functions/api/contact.ts`, a Cloudflare Pages Function that sends the message through [Resend](https://resend.com/). It needs the `RESEND_API_KEY` secret in the Pages project (a key with sending access only), followed by a new deploy. The sender domain, `linaoliveira.dev`, is verified in Resend.
+
+Without the key the form shows an error with the contact email address. Functions don't run in `npm run dev`, so the form always fails there.

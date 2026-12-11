@@ -23,7 +23,11 @@
     "featuredTag": "Just shipped",
     "openApp": "Use it in the browser",
     "allApps": "See all apps",
-    "moreFromWorkbench": "More from the workbench"
+    "moreFromWorkbench": "More from the workbench",
+    "hireTag": "Made to order",
+    "hireTitle": "Got an app idea?",
+    "hireText": "I build websites, apps and AI tools for other people, from idea to launch.",
+    "hireCta": "Tell me"
   },
   "projects": {
     "seoTitle": "Apps",
@@ -41,6 +45,25 @@
     "capabilities": "Capabilities",
     "logoAlt": "{title} logo",
     "postmark": "ORIGINAL CRAFT"
+  },
+  "hire": {
+    "tag": "Also made to order",
+    "title": "Got a problem that deserves an app?",
+    "text": "I also build for other people: websites, apps and AI tools, from idea to launch. I take on a few projects at a time. Tell me what you need.",
+    "cta": "Send your idea",
+    "sending": "Sending",
+    "name": "Your name",
+    "email": "Your email",
+    "message": "What do you need, and who is it for?",
+    "details": "Timeline and budget",
+    "optional": "(optional)",
+    "replyTime": "I usually reply within 3 days.",
+    "privacy": "I only use your email to reply to you.",
+    "orWrite": "If you prefer, write to",
+    "sentTitle": "Got your idea!",
+    "sentText": "I usually reply within 3 days, at the email you gave me.",
+    "tooMany": "Too many messages in a short time. Try again later or write to {email}.",
+    "failed": "I couldn't send it right now. Your text is still here: try again or write to {email}."
   },
   "experience": {
     "seoTitle": "Experience",

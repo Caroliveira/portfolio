@@ -112,20 +112,30 @@ const otherProjects = computed(() => projects.value.slice(1))
             </PaperCard>
           </NuxtLink>
 
-          <NuxtLink :to="localePath('/experience')"
-                    class="block relative group transition-all duration-500 hover:-translate-y-1 hover:-rotate-[0.5deg] cursor-pointer lg:w-2/3 lg:ml-auto"
-                    :aria-label="t('home.viewTrajectoryAria')">
-            <PaperCard class="min-h-0 md:p-10">
-              <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-6 opacity-40 mix-blend-multiply">{{ t('home.career') }}</h2>
-              <div class="mix-blend-multiply mb-6">
-                <span class="text-sm font-handwriting text-moss-dark block mb-1 font-bold group-hover:text-terra-orange transition-colors">{{ currentRole.year }}</span>
-                <h3 class="text-xl font-black uppercase text-moss-dark">{{ currentRole.role }}</h3>
-                <p class="text-[10px] uppercase tracking-widest text-ink-light opacity-80">{{ currentRole.company }}</p>
-                <p class="text-base font-medium opacity-80 mt-3 text-ink-light max-w-xl">{{ t('home.careerLine') }}</p>
-              </div>
-              <span class="text-xs uppercase font-black tracking-[0.3em] text-moss-light group-hover:underline underline-offset-8 decoration-wavy mix-blend-multiply mt-auto group-hover:text-terra-orange transition-colors">{{ t('home.unfoldTimeline') }} &rarr;</span>
-            </PaperCard>
-          </NuxtLink>
+          <div class="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-10">
+            <NuxtLink :to="localePath({ path: '/projects', hash: '#contact' })"
+                      class="block lg:flex-1 bg-terra-rust text-white p-8 md:p-10 shadow-xl rotate-[-1.2deg] hover:rotate-0 hover:-translate-y-1 transition-transform duration-500">
+              <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-6">{{ t('home.hireTag') }}</h2>
+              <p class="text-3xl md:text-4xl font-black tracking-tight leading-none mb-4">{{ t('home.hireTitle') }}</p>
+              <p class="text-base font-medium mb-7">{{ t('home.hireText') }}</p>
+              <span class="inline-block px-5 py-3 bg-paper-highlight text-terra-rust text-xs font-black uppercase tracking-[0.2em] shadow-md">{{ t('home.hireCta') }} <span aria-hidden="true">&rarr;</span></span>
+            </NuxtLink>
+
+            <NuxtLink :to="localePath('/experience')"
+                      class="block relative group transition-all duration-500 hover:-translate-y-1 hover:-rotate-[0.5deg] cursor-pointer lg:w-[58%]"
+                      :aria-label="t('home.viewTrajectoryAria')">
+              <PaperCard class="min-h-0 md:p-10">
+                <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-6 opacity-40 mix-blend-multiply">{{ t('home.career') }}</h2>
+                <div class="mix-blend-multiply mb-6">
+                  <span class="text-sm font-handwriting text-moss-dark block mb-1 font-bold group-hover:text-terra-orange transition-colors">{{ currentRole.year }}</span>
+                  <h3 class="text-xl font-black uppercase text-moss-dark">{{ currentRole.role }}</h3>
+                  <p class="text-[10px] uppercase tracking-widest text-ink-light opacity-80">{{ currentRole.company }}</p>
+                  <p class="text-base font-medium opacity-80 mt-3 text-ink-light max-w-xl">{{ t('home.careerLine') }}</p>
+                </div>
+                <span class="text-xs uppercase font-black tracking-[0.3em] text-moss-light group-hover:underline underline-offset-8 decoration-wavy mix-blend-multiply mt-auto group-hover:text-terra-orange transition-colors">{{ t('home.unfoldTimeline') }} &rarr;</span>
+              </PaperCard>
+            </NuxtLink>
+          </div>
         </div>
       </div>
     </div>
