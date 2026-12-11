@@ -60,8 +60,9 @@
     "replyTime": "Costumo responder em até 3 dias.",
     "privacy": "Uso seu email só para te responder.",
     "orWrite": "Se preferir, escreva para",
-    "sentTitle": "Recebi sua ideia!",
-    "sentText": "Costumo responder em até 3 dias, no email que você informou.",
+    "sentTitle": "Chegou aqui, {name}!",
+    "sentNote": "Obrigada por me contar sua ideia.",
+    "sentText": "Vou ler com calma e costumo responder em até 3 dias, neste email:",
     "tooMany": "Muitas mensagens em pouco tempo. Tente de novo mais tarde ou escreva para {email}.",
     "failed": "Não consegui enviar agora. Seu texto continua aqui: tente de novo ou escreva para {email}."
   },

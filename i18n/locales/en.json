@@ -60,8 +60,9 @@
     "replyTime": "I usually reply within 3 days.",
     "privacy": "I only use your email to reply to you.",
     "orWrite": "If you prefer, write to",
-    "sentTitle": "Got your idea!",
-    "sentText": "I usually reply within 3 days, at the email you gave me.",
+    "sentTitle": "It arrived, {name}!",
+    "sentNote": "Thank you for sharing your idea.",
+    "sentText": "I'll read it carefully and usually reply within 3 days, at this email:",
     "tooMany": "Too many messages in a short time. Try again later or write to {email}.",
     "failed": "I couldn't send it right now. Your text is still here: try again or write to {email}."
   },
