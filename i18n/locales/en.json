@@ -63,6 +63,7 @@
     "sentTitle": "It arrived, {name}!",
     "sentNote": "Thank you for sharing your idea.",
     "sentText": "I'll read it carefully and usually reply within 3 days, at this email:",
+    "robot": "One last step: tick the box above to confirm you're human, then send again.",
     "tooMany": "Too many messages in a short time. Try again later or write to {email}.",
     "failed": "I couldn't send it right now. Your text is still here: try again or write to {email}."
   },

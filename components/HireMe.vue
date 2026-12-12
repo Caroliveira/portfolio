@@ -7,7 +7,7 @@ const { t, locale } = useI18n()
 const { public: { turnstileSiteKey } } = useRuntimeConfig()
 
 const form = reactive({ name: '', email: '', message: '', details: '', website: '' })
-const status = ref<'idle' | 'sending' | 'sent' | 'tooMany' | 'failed'>('idle')
+const status = ref<'idle' | 'sending' | 'sent' | 'robot' | 'tooMany' | 'failed'>('idle')
 const sentMessage = ref<HTMLElement>()
 const firstName = computed(() => form.name.trim().split(/\s+/)[0])
 
@@ -22,6 +22,8 @@ const robotCheck = ref<HTMLElement>()
 let turnstile: Turnstile | undefined
 let widgetId: string | undefined
 let token = ''
+// True while Cloudflare shows the "confirm you are human" box and waits for a click.
+let needsClick = false
 let onToken: ((value: string) => void) | undefined
 
 const loadTurnstile = () => new Promise<Turnstile>((resolve, reject) => {
@@ -44,7 +46,14 @@ const startRobotCheck = async () => {
       'sitekey': turnstileSiteKey,
       'language': locale.value === 'pt' ? 'pt-br' : 'en',
       'appearance': 'interaction-only',
-      'callback': (value: string) => { token = value; onToken?.(value) },
+      'theme': 'light',
+      'callback': (value: string) => {
+        token = value
+        needsClick = false
+        if (status.value === 'robot') status.value = 'idle'
+        onToken?.(value)
+      },
+      'before-interactive-callback': () => { needsClick = true; onToken?.('') },
       'expired-callback': () => { token = '' },
       'error-callback': () => { token = '' }
     })
@@ -54,8 +63,9 @@ const startRobotCheck = async () => {
 }
 
 // Waits a little for the check to finish if the person was faster than it.
+// Resolves empty when the box needs a click, so the form can ask for it.
 const getToken = () => {
-  if (token) return Promise.resolve(token)
+  if (token || needsClick) return Promise.resolve(token)
   startRobotCheck()
   return new Promise<string>((resolve) => {
     onToken = resolve
@@ -67,7 +77,12 @@ const send = async () => {
   if (status.value === 'sending') return
   status.value = 'sending'
   try {
-    const body = { ...form, turnstile: await getToken() }
+    const turnstileToken = await getToken()
+    if (!turnstileToken) {
+      status.value = 'robot'
+      return
+    }
+    const body = { ...form, turnstile: turnstileToken }
     // Each token works once.
     token = ''
     turnstile?.reset(widgetId)
@@ -132,7 +147,7 @@ const inputClass = 'block w-full bg-paper border border-ink/40 px-3 py-2.5 text-
           <div ref="robotCheck"></div>
 
           <div role="alert">
-            <p v-if="status === 'tooMany' || status === 'failed'" class="border-l-4 border-terra-rust pl-4 py-1 text-base text-ink">
+            <p v-if="status === 'robot' || status === 'tooMany' || status === 'failed'" class="border-l-4 border-terra-rust pl-4 py-1 text-base text-ink">
               {{ t(`hire.${status}`, { email: CONTACT_EMAIL }) }}
             </p>
           </div>

@@ -63,6 +63,7 @@
     "sentTitle": "Chegou aqui, {name}!",
     "sentNote": "Obrigada por me contar sua ideia.",
     "sentText": "Vou ler com calma e costumo responder em até 3 dias, neste email:",
+    "robot": "Falta só confirmar que você é humano: marque a caixa acima e envie de novo.",
     "tooMany": "Muitas mensagens em pouco tempo. Tente de novo mais tarde ou escreva para {email}.",
     "failed": "Não consegui enviar agora. Seu texto continua aqui: tente de novo ou escreva para {email}."
   },

@@ -65,6 +65,24 @@ test('someone sends a project request and gets the letter', async ({ page }) => 
   expect(violations.map(v => v.id)).toEqual([])
 })
 
+test('when Cloudflare asks for a click, the form asks for it instead of sending', async ({ page }) => {
+  await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `window.turnstile = { render: (el, o) => { setTimeout(() => o['before-interactive-callback'](), 50); return 'w1' }, reset: () => {} }`
+  }))
+  let posted = false
+  await page.route('**/api/contact', (route) => { posted = true; return route.fulfill({ json: { ok: true } }) })
+
+  await page.goto('/pt/projects#contact')
+  await page.getByLabel('Seu nome').fill('Maria')
+  await page.getByLabel('Seu email').fill('maria@example.com')
+  await page.getByLabel('O que você precisa, e para quem é?').fill('Um app.')
+  await page.getByRole('button', { name: /Enviar ideia/ }).click()
+
+  await expect(page.getByRole('alert')).toContainText('marque a caixa acima')
+  expect(posted).toBe(false)
+})
+
 test('a failed send keeps the text and offers the email address', async ({ page }) => {
   await stubTurnstile(page)
   await page.route('**/api/contact', route => route.fulfill({ status: 502, json: { error: 'send_failed' } }))
