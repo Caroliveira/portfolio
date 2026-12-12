@@ -26,7 +26,7 @@
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@playwright/test": "^1.66.0",
     "serve": "^14.2.8",
-    "unstorage": "1.17.5"
+    "unstorage": "1.17.6"
   },
   "overrides": {
     "unstorage": "$unstorage",
