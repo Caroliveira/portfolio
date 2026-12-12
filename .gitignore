@@ -26,3 +26,6 @@ logs
 
 # Antigravity
 .agent
+# Tests
+test-results
+playwright-report

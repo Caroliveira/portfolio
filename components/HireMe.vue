@@ -3,7 +3,8 @@
 // The form posts to functions/api/contact.ts, which only runs on Cloudflare Pages (not in `nuxt dev`).
 import { CONTACT_EMAIL } from '~/composables/usePortfolio'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const { public: { turnstileSiteKey } } = useRuntimeConfig()
 
 const form = reactive({ name: '', email: '', message: '', details: '', website: '' })
 const status = ref<'idle' | 'sending' | 'sent' | 'tooMany' | 'failed'>('idle')
@@ -14,11 +15,63 @@ const firstName = computed(() => form.name.trim().split(/\s+/)[0])
 const ready = ref(false)
 onMounted(() => { ready.value = true })
 
+// Turnstile (Cloudflare's bot check) loads only once someone starts filling in the form.
+// It stays invisible unless Cloudflare needs the person to click.
+type Turnstile = { render: (el: HTMLElement, options: object) => string, reset: (id?: string) => void }
+const robotCheck = ref<HTMLElement>()
+let turnstile: Turnstile | undefined
+let widgetId: string | undefined
+let token = ''
+let onToken: ((value: string) => void) | undefined
+
+const loadTurnstile = () => new Promise<Turnstile>((resolve, reject) => {
+  const win = window as unknown as { turnstile?: Turnstile }
+  if (win.turnstile) return resolve(win.turnstile)
+  const script = document.createElement('script')
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+  script.async = true
+  script.onload = () => (win.turnstile ? resolve(win.turnstile) : reject(new Error('turnstile')))
+  script.onerror = reject
+  document.head.appendChild(script)
+})
+
+const startRobotCheck = async () => {
+  if (turnstile) return
+  try {
+    turnstile = await loadTurnstile()
+    if (!robotCheck.value) return
+    widgetId = turnstile.render(robotCheck.value, {
+      'sitekey': turnstileSiteKey,
+      'language': locale.value === 'pt' ? 'pt-br' : 'en',
+      'appearance': 'interaction-only',
+      'callback': (value: string) => { token = value; onToken?.(value) },
+      'expired-callback': () => { token = '' },
+      'error-callback': () => { token = '' }
+    })
+  } catch {
+    // Without a token the server refuses, and the error message offers the email address.
+  }
+}
+
+// Waits a little for the check to finish if the person was faster than it.
+const getToken = () => {
+  if (token) return Promise.resolve(token)
+  startRobotCheck()
+  return new Promise<string>((resolve) => {
+    onToken = resolve
+    setTimeout(() => resolve(''), 10_000)
+  })
+}
+
 const send = async () => {
   if (status.value === 'sending') return
   status.value = 'sending'
   try {
-    await $fetch('/api/contact', { method: 'POST', body: { ...form }, timeout: 15000 })
+    const body = { ...form, turnstile: await getToken() }
+    // Each token works once.
+    token = ''
+    turnstile?.reset(widgetId)
+    await $fetch('/api/contact', { method: 'POST', body, timeout: 15000 })
     status.value = 'sent'
     await nextTick()
     sentMessage.value?.focus()
@@ -50,7 +103,7 @@ const inputClass = 'block w-full bg-paper border border-ink/40 px-3 py-2.5 text-
         <h2 id="hire-title" class="text-3xl md:text-5xl font-black tracking-tight text-moss-dark leading-none mb-5">{{ t('hire.title') }}</h2>
         <p class="text-base md:text-lg font-medium text-ink-light mb-8 max-w-xl">{{ t('hire.text') }}</p>
 
-        <form method="post" action="/api/contact" class="space-y-5" @submit.prevent="send">
+        <form method="post" action="/api/contact" class="space-y-5" @submit.prevent="send" @focusin.once="startRobotCheck">
           <div class="grid md:grid-cols-2 gap-5">
             <div>
               <label for="hire-name" :class="labelClass">{{ t('hire.name') }}</label>
@@ -75,6 +128,8 @@ const inputClass = 'block w-full bg-paper border border-ink/40 px-3 py-2.5 text-
             <label for="hire-website">Website</label>
             <input id="hire-website" v-model="form.website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
+
+          <div ref="robotCheck"></div>
 
           <div role="alert">
             <p v-if="status === 'tooMany' || status === 'failed'" class="border-l-4 border-terra-rust pl-4 py-1 text-base text-ink">

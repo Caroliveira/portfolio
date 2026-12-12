@@ -12,7 +12,8 @@ export default <Partial<Config>>{
         'ink-light': '#4A4A45',
         'moss-dark': '#2C3B24',
         'moss-light': '#5A6B4B',
-        'terra-orange': '#D2691E',
+        // Darkened from #D2691E for WCAG AA: white text on it and large text on paper.
+        'terra-orange': '#B85A18',
         'terra-rust': '#B34D2E',
         'watercolor-blue': '#B3D9E6',
         'watercolor-rose': '#FADADD',

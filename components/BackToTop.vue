@@ -48,7 +48,7 @@ onUnmounted(() => {
           />
         </svg>
       </div>
-      <p class="hidden md:block font-handwriting text-xl text-ink/30 group-hover:text-terra-orange group-hover:opacity-100 transition-all duration-300 -rotate-3 group-hover:rotate-0">
+      <p class="hidden md:block font-handwriting text-xl text-ink/70 group-hover:text-terra-orange group-hover:opacity-100 transition-all duration-300 -rotate-3 group-hover:rotate-0">
         {{ t('common.toTop') }}
       </p>
     </button>

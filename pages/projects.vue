@@ -45,7 +45,7 @@ useHead(() => ({
     <!-- Back Navigation -->
     <NuxtLink 
       :to="localePath('/')" 
-      class="absolute top-8 left-8 z-50 group flex items-center gap-2 font-handwriting text-2xl text-ink/40 hover:text-terra-orange transition-colors duration-300"
+      class="absolute top-8 left-8 z-50 group flex items-center gap-2 font-handwriting text-2xl text-ink/70 hover:text-terra-orange transition-colors duration-300"
     >
       <span class="text-3xl group-hover:-translate-x-1 transition-transform duration-300" aria-hidden="true">&larr;</span>
       <span>{{ t('common.backToDesk') }}</span>
@@ -78,8 +78,8 @@ useHead(() => ({
 
       <HireMe />
 
-      <footer class="text-center pb-40 opacity-40">
-        <p class="font-handwriting text-2xl italic">
+      <footer class="text-center pb-40">
+        <p class="font-handwriting text-2xl italic text-ink/70">
           {{ t('projects.footer') }}
         </p>
       </footer>

@@ -26,7 +26,7 @@ defineProps<{
         :class="index % 2 === 0 ? 'rotate-[0.5deg] hover:rotate-[-0.5deg]' : '-rotate-[0.5deg] hover:rotate-[0.5deg]'"
       >
         <header class="mb-8 flex justify-between items-start">
-          <h2 class="text-xs font-black uppercase tracking-[0.4em] opacity-40 mix-blend-multiply">{{ exp.company }}</h2>
+          <h2 class="text-xs font-black uppercase tracking-[0.4em] opacity-70 mix-blend-multiply">{{ exp.company }}</h2>
           <div class="w-8 h-8 opacity-10 rotate-12 group-hover:rotate-45 transition-transform duration-700" aria-hidden="true">
              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3M19,19H5V5H19V19Z"/></svg>
           </div>

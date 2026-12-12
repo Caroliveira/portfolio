@@ -1,4 +1,6 @@
-# Brand Identity: Lina's Portfolio
+# Design: marca, cores e acessibilidade
+
+_Antes `BRAND_IDENTITY.md`._
 
 ## 🌿 The Essence: "Fluid Craft"
 The brand identity is rooted in the raw, organic beauty of **recycled paper** and the fluid transparency of **watercolor art**. It balances the tactile, fibrous nature of physical materials with the ethereal, bleeding boundaries of liquid pigment. It's grounded in sustainability and artistic expression.
@@ -15,7 +17,7 @@ The colors are derived from botanical dyes and diluted pigments.
 
 ### Emotional (Organic Pigments)
 - **Moss Dark (`#2C3B24`)**: Deep botanical green, representing growth and grounding.
-- **Terra Orange (`#D2691E`)**: Muted clay/terracotta, adding warmth and creative energy.
+- **Terra Orange (`#B85A18`)**: Muted clay/terracotta, adding warmth and creative energy. Darkened from `#D2691E` in 12/2026 so white text on it and large text on paper pass WCAG AA. The old shade survives only in decorative watercolor strokes.
 
 ### Accents (The Watercolor Wash)
 - **Watercolor Blue (`#B3D9E6`)**: A transparent wash of sky and water.
@@ -55,3 +57,11 @@ A contrast between the structured and the organic.
 - **Liquid Transitions**: Page changes should feel like a fresh wash of color settling onto a page.
 - **Tactile Feedback**: Hover states emphasize the texture, making elements feel like they are being lifted or pressed.
 - **Spring Physics**: Movement is organic and responsive, avoiding linear or mechanical paths.
+
+---
+
+## ♿ Acessibilidade (WCAG 2.2 AA, conferido pelos testes com axe)
+- **Contraste:** texto normal com pelo menos 4,5:1 e texto grande (24 px, ou 18,6 px em negrito) com 3:1. Sobre o papel (`#EBE7DE`), a tinta precisa de pelo menos 60% de opacidade (`text-ink/60` dá 4,6:1); para texto pequeno, use `text-ink/70` ou mais. Nada de `opacity-40` em texto.
+- **Nome que a pessoa vê é o nome lido:** botão e link não levam `aria-label` diferente do texto visível. Contexto extra vai num `<span class="sr-only">` depois do texto.
+- **Movimento:** as animações de entrada (`animate-in`) e a carta do formulário respeitam "reduzir movimento". Animação nova precisa respeitar também.
+- **Celular:** tudo cabe em 375 px sem rolagem lateral.

@@ -33,7 +33,7 @@ const { t } = useI18n()
                 {{ project.title }}
               </h3>
             </div>
-            <p class="font-handwriting text-xl md:text-3xl text-ink/40 italic">
+            <p class="font-handwriting text-xl md:text-3xl text-ink/70 italic">
               {{ project.tagline }}
             </p>
           </header>
@@ -109,7 +109,7 @@ const { t } = useI18n()
           <!-- Address Lines (Tech & Features) -->
           <div class="mt-12 md:mt-32 space-y-12">
             <div>
-              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/30 mb-6 border-b border-ink/10 pb-2">{{ t('projects.techCore') }}</h4>
+              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/70 mb-6 border-b border-ink/10 pb-2">{{ t('projects.techCore') }}</h4>
               <div class="flex flex-wrap gap-2">
                 <span v-for="tag in project.tech" :key="tag" class="text-xs font-black uppercase tracking-widest border border-ink/10 px-2 py-0.5 bg-white/50">
                   {{ tag }}
@@ -118,7 +118,7 @@ const { t } = useI18n()
             </div>
 
             <div>
-              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/30 mb-6 border-b border-ink/10 pb-2">{{ t('projects.capabilities') }}</h4>
+              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/70 mb-6 border-b border-ink/10 pb-2">{{ t('projects.capabilities') }}</h4>
               <ul class="space-y-3">
                 <li v-for="feature in project.features" :key="feature" class="text-sm font-medium text-ink/70 flex items-start gap-3">
                   <span class="w-1.5 h-1.5 rounded-full bg-terra-orange/30 mt-1 flex-shrink-0"></span>

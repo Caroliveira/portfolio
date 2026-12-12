@@ -2,7 +2,7 @@
 import { CONTACT_EMAIL } from '~/composables/usePortfolio'
 
 const { bio, projects, experience, siteUrl, personSchema } = usePortfolio()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 useSeoMeta({
@@ -21,6 +21,19 @@ useHead(() => ({
         '@type': 'ProfilePage',
         url: `${siteUrl}${localePath('/')}`,
         mainEntity: personSchema.value
+      })
+    },
+    {
+      // A personal site: the publisher is the person, not an organization.
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        'name': 'Lina Oliveira',
+        'alternateName': ['linaoliveira.dev', bio.value.name],
+        'url': `${siteUrl}${localePath('/')}`,
+        'inLanguage': locale.value === 'pt' ? 'pt-BR' : 'en-US',
+        'publisher': { '@type': 'Person', 'name': bio.value.name, 'url': siteUrl }
       })
     }
   ]
@@ -82,11 +95,10 @@ const otherProjects = computed(() => projects.value.slice(1))
 
         <div class="space-y-16 lg:space-y-20">
           <NuxtLink :to="localePath('/projects')"
-                    class="block relative group transition-all duration-500 hover:-translate-y-2 hover:rotate-[0.5deg] cursor-pointer"
-                    :aria-label="t('home.viewProjectsAria')">
+                    class="block relative group transition-all duration-500 hover:-translate-y-2 hover:rotate-[0.5deg] cursor-pointer">
             <PaperCard class="min-h-0">
               <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-10 md:mb-12">
-                <h2 class="text-sm font-black uppercase tracking-[0.3em] opacity-40 mix-blend-multiply text-moss-dark">{{ t('home.moreFromWorkbench') }}</h2>
+                <h2 class="text-sm font-black uppercase tracking-[0.3em] opacity-70 mix-blend-multiply text-moss-dark">{{ t('home.moreFromWorkbench') }}</h2>
                 <p class="font-handwriting text-xl md:text-2xl text-terra-rust -rotate-1 mix-blend-multiply">{{ t('home.workbenchNote') }}</p>
               </div>
 
@@ -122,10 +134,9 @@ const otherProjects = computed(() => projects.value.slice(1))
             </NuxtLink>
 
             <NuxtLink :to="localePath('/experience')"
-                      class="block relative group transition-all duration-500 hover:-translate-y-1 hover:-rotate-[0.5deg] cursor-pointer lg:w-[58%]"
-                      :aria-label="t('home.viewTrajectoryAria')">
+                      class="block relative group transition-all duration-500 hover:-translate-y-1 hover:-rotate-[0.5deg] cursor-pointer lg:w-[58%]">
               <PaperCard class="min-h-0 md:p-10">
-                <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-6 opacity-40 mix-blend-multiply">{{ t('home.career') }}</h2>
+                <h2 class="text-sm font-black uppercase tracking-[0.3em] mb-6 opacity-70 mix-blend-multiply">{{ t('home.career') }}</h2>
                 <div class="mix-blend-multiply mb-6">
                   <span class="text-sm font-handwriting text-moss-dark block mb-1 font-bold group-hover:text-terra-orange transition-colors">{{ currentRole.year }}</span>
                   <h3 class="text-xl font-black uppercase text-moss-dark">{{ currentRole.role }}</h3>

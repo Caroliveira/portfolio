@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/contact, the project request form (components/HireMe.vue).
 // Forwards the message to CONTACT_TO through Resend, with the visitor as reply-to.
-// Needs the RESEND_API_KEY secret (Cloudflare Pages > Settings > Variables and secrets).
-// Without it, it answers 503 and the form points to the email address instead.
+// Needs the RESEND_API_KEY and TURNSTILE_SECRET_KEY secrets (Cloudflare Pages > Settings > Variables and secrets).
+// Without them, it answers 503 and the form points to the email address instead.
 
 const CONTACT_TO = 'contato@linaoliveira.dev'
 // Must stay on a domain verified in Resend; the visitor's address goes in reply_to.
@@ -16,13 +16,31 @@ const HOUR = 60 * 60
 const PER_VISITOR = { max: 3, seconds: HOUR }
 const EVERYONE = { max: 20, seconds: 24 * HOUR }
 
+const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
+
 interface Context {
   request: Request
-  env: { RESEND_API_KEY?: string }
+  env: { RESEND_API_KEY?: string, TURNSTILE_SECRET_KEY?: string }
 }
 
 const reply = (status: number, error?: string) =>
   Response.json(error ? { error } : { ok: true }, { status, headers: { 'Cache-Control': 'no-store' } })
+
+// Asks Cloudflare whether the Turnstile token came from a person on this site, just now.
+const isHuman = async (token: string, secret: string, ip: string | null) => {
+  if (!token || token.length > 2048) return false
+  const body = new FormData()
+  body.append('secret', secret)
+  body.append('response', token)
+  if (ip) body.append('remoteip', ip)
+  try {
+    const res = await fetch(SITEVERIFY, { method: 'POST', body })
+    return Boolean((await res.json() as { success?: boolean }).success)
+  } catch {
+    console.error('contact: could not reach turnstile')
+    return false
+  }
+}
 
 // Returns false once the key has used up its allowance; otherwise counts this use.
 const allow = async (key: string, { max, seconds }: typeof EVERYONE) => {
@@ -61,10 +79,14 @@ export const onRequestPost = async ({ request, env }: Context) => {
     .some(([key, value]) => value.length > LIMITS[key as keyof typeof LIMITS])
   if (!name || !message || tooLong || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return reply(400, 'invalid')
 
-  if (!env.RESEND_API_KEY) return reply(503, 'not_configured')
+  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY) return reply(503, 'not_configured')
 
-  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown'
-  if (!await allow(`visitor:${ip}`, PER_VISITOR) || !await allow('everyone', EVERYONE)) return reply(429, 'too_many')
+  // Before the counters, so bots can't use up the allowance meant for people.
+  const ip = request.headers.get('cf-connecting-ip')
+  const token = typeof data.turnstile === 'string' ? data.turnstile : ''
+  if (!await isHuman(token, env.TURNSTILE_SECRET_KEY, ip)) return reply(403, 'not_human')
+
+  if (!await allow(`visitor:${ip ?? 'unknown'}`, PER_VISITOR) || !await allow('everyone', EVERYONE)) return reply(429, 'too_many')
 
   try {
     const res = await fetch('https://api.resend.com/emails', {

@@ -1,0 +1,22 @@
+# After a push to main, waits for Cloudflare Pages to publish that commit and checks the live site.
+name: Smoke
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: node scripts/smoke.mjs
+        env:
+          EXPECT_COMMIT: ${{ github.sha }}

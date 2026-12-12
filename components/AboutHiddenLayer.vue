@@ -52,10 +52,9 @@ onUnmounted(() => {
       @click="isOpen = true"
       @mouseenter="isHovered = true"
       @mouseleave="isHovered = false"
-      :aria-label="t('about.openAria')"
       :aria-expanded="isOpen"
     >
-      {{ t('about.peel') }}<br />{{ t('about.peel2') }}
+      {{ t('about.peel') }}<br />{{ t('about.peel2') }}<span class="sr-only"> {{ t('about.openAria') }}</span>
     </PageCorner>
 
     <!-- The Hidden Layer -->
@@ -83,8 +82,7 @@ onUnmounted(() => {
           ref="closeButtonRef"
           side="left"
           @click="isOpen = false"
-          :aria-label="t('about.closeAria')"
-        >{{ t('about.foldBack') }}</PageCorner>
+        >{{ t('about.foldBack') }}<span class="sr-only"> {{ t('about.closeAria') }}</span></PageCorner>
 
         <div class="max-w-5xl relative w-full m-auto transition-opacity duration-1000 ease-out z-10" :class="isOpen ? 'opacity-100 delay-300' : 'opacity-0'">
           

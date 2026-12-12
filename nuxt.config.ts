@@ -1,5 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const siteUrl = 'https://linaoliveira.dev'
+// Turnstile widget "portfolio - formulario de pedido" (linaoliveira.dev and the pages.dev previews).
+// The site key is public; the secret lives only in Cloudflare Pages (TURNSTILE_SECRET_KEY).
+const turnstileSiteKey = '0x4AAAAAAGsQnHrzTL4x1t4v'
+// Cloudflare's always-pass test key, for `nuxt dev` on localhost.
+const turnstileTestKey = '1x00000000000000000000AA'
 
 export default defineNuxtConfig({
   app: {
@@ -48,7 +53,10 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
-    public: { siteUrl }
+    public: { siteUrl, turnstileSiteKey }
+  },
+  $development: {
+    runtimeConfig: { public: { turnstileSiteKey: turnstileTestKey } }
   },
   i18n: {
     baseUrl: siteUrl,
