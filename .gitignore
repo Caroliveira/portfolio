@@ -29,3 +29,6 @@ logs
 # Tests
 test-results
 playwright-report
+
+# Local design comparisons
+_comparativo-*

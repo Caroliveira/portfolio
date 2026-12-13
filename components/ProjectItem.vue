@@ -106,17 +106,8 @@ const { t } = useI18n()
              </div>
           </div>
 
-          <!-- Address Lines (Tech & Features) -->
+          <!-- Address Lines (Features; tech stays only in the JSON-LD keywords) -->
           <div class="mt-12 md:mt-32 space-y-12">
-            <div>
-              <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/70 mb-6 border-b border-ink/10 pb-2">{{ t('projects.techCore') }}</h4>
-              <div class="flex flex-wrap gap-2">
-                <span v-for="tag in project.tech" :key="tag" class="text-xs font-black uppercase tracking-widest border border-ink/10 px-2 py-0.5 bg-white/50">
-                  {{ tag }}
-                </span>
-              </div>
-            </div>
-
             <div>
               <h4 class="text-xs font-black uppercase tracking-[0.4em] text-ink/70 mb-6 border-b border-ink/10 pb-2">{{ t('projects.capabilities') }}</h4>
               <ul class="space-y-3">

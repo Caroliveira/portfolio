@@ -3,6 +3,9 @@ const { bio, projects, siteUrl, personId } = usePortfolio()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
+const product = computed(() => projects.value.filter(p => p.kind === 'product'))
+const workbench = computed(() => projects.value.filter(p => p.kind === 'personal'))
+
 useSeoMeta({
   title: () => `${t('projects.seoTitle')} | ${bio.value.name}`,
   ogTitle: () => `${t('projects.ogTitle')} ${bio.value.name}`,
@@ -67,13 +70,24 @@ useHead(() => ({
         </p>
       </header>
 
-      <div class="relative z-10 space-y-16 md:space-y-48 pb-40">
-        <ProjectItem 
-          v-for="(project, index) in projects" 
-          :key="project.id"
-          :project="project"
-          :index="index"
-        />
+      <div class="relative z-10 pb-40">
+        <section aria-labelledby="product-heading" class="mb-24 md:mb-48">
+          <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-8 md:mb-12 px-4 md:px-0">
+            <h2 id="product-heading" class="text-sm font-black uppercase tracking-[0.3em] text-moss-dark">{{ t('projects.productHeading') }}</h2>
+            <p class="font-handwriting text-2xl text-terra-rust -rotate-1">{{ t('projects.productNote') }}</p>
+          </div>
+          <ProjectItem v-for="(project, index) in product" :key="project.id" :project="project" :index="index" />
+        </section>
+
+        <section aria-labelledby="workbench-heading">
+          <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-8 md:mb-12 px-4 md:px-0">
+            <h2 id="workbench-heading" class="text-sm font-black uppercase tracking-[0.3em] text-moss-dark">{{ t('home.moreFromWorkbench') }}</h2>
+            <p class="font-handwriting text-2xl text-terra-rust -rotate-1">{{ t('home.workbenchNote') }}</p>
+          </div>
+          <div class="space-y-16 md:space-y-48">
+            <ProjectItem v-for="(project, index) in workbench" :key="project.id" :project="project" :index="index + 1" />
+          </div>
+        </section>
       </div>
 
       <HireMe />

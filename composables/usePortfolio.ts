@@ -14,6 +14,8 @@ export interface Project {
   status?: string
   category: string
   platforms: string
+  // 'product': a business others pay for; 'personal': an app born from Lina's own everyday problems.
+  kind: 'product' | 'personal'
 }
 
 export interface Experience {
@@ -33,17 +35,27 @@ const bios: Localized<{ name: string, title: string, philosophy: string }> = {
   en: {
     name: 'Carolina Ribeiro Oliveira',
     title: 'Software Engineer',
-    philosophy: 'I build my own apps for everyday problems, from a Secret Santa that runs on WhatsApp to an AI trip planner. Software Engineer, frontend and AI.'
+    philosophy: 'I build my own products and apps: Cãozada, for people who care for dogs as a business, and apps for everyday problems, from a Secret Santa that runs on WhatsApp to an AI trip planner. Software Engineer, frontend and AI.'
   },
   pt: {
     name: 'Carolina Ribeiro Oliveira',
     title: 'Engenheira de Software',
-    philosophy: 'Crio meus próprios apps para problemas do dia a dia, de um amigo oculto que roda no WhatsApp a um planejador de viagens com IA. Engenheira de Software, frontend e IA.'
+    philosophy: 'Crio meus próprios produtos e apps: o Cãozada, para quem cuida de cães como negócio, e apps para problemas do dia a dia, de um amigo oculto que roda no WhatsApp a um planejador de viagens com IA. Engenheira de Software, frontend e IA.'
   }
 }
 
 // Shared, language-independent project data.
 const projectBase = [
+  {
+    id: 'caozada',
+    title: 'Cãozada',
+    logo: '/assets/images/projects/caozada-logo.png',
+    tech: ['React 19', 'Vite', 'Hono', 'Cloudflare Workers', 'D1 (SQLite)', 'MCP', 'Playwright', 'axe', 'PWA'],
+    links: { demo: 'https://caozada.com.br/?ref=portfolio', github: '#' },
+    category: 'BusinessApplication',
+    platforms: 'Web',
+    kind: 'product'
+  },
   {
     id: 'trem-que-sorteia',
     title: 'Trem que Sorteia',
@@ -51,7 +63,8 @@ const projectBase = [
     tech: ['Cloudflare Workers', 'D1 (SQLite)', 'Vanilla JS', 'Playwright', 'axe', 'TWA'],
     links: { demo: 'https://tremquesorteia.com.br/?ref=portfolio', github: '#' },
     category: 'UtilitiesApplication',
-    platforms: 'Web, Android'
+    platforms: 'Web, Android',
+    kind: 'personal'
   },
   {
     id: 'itinera',
@@ -60,7 +73,8 @@ const projectBase = [
     tech: ['Next.js 16', 'React 19', 'DynamoDB', 'Gemini', 'Google Maps', 'Playwright'],
     links: { demo: 'https://itinerahub.app/', github: '#' },
     category: 'TravelApplication',
-    platforms: 'Web'
+    platforms: 'Web',
+    kind: 'personal'
   },
   {
     id: 'kicume',
@@ -69,7 +83,8 @@ const projectBase = [
     tech: ['React Router 8', 'React 19', 'Cloudflare Workers', 'D1 (SQLite)', 'Tailwind', 'Vitest', 'TWA'],
     links: { demo: 'https://kicume.com/', github: '#' },
     category: 'LifestyleApplication',
-    platforms: 'Web, Android'
+    platforms: 'Web, Android',
+    kind: 'personal'
   },
   {
     id: 'nudge',
@@ -78,7 +93,8 @@ const projectBase = [
     tech: ['React 19', 'Vite', 'Zustand', 'Tailwind', 'PWA'],
     links: { demo: 'https://nudge.linaoliveira.dev/', github: '#' },
     category: 'LifestyleApplication',
-    platforms: 'Web, Android'
+    platforms: 'Web, Android',
+    kind: 'personal'
   }
 ] as const
 
@@ -86,27 +102,39 @@ type ProjectText = Pick<Project, 'tagline' | 'summary' | 'description' | 'featur
 
 const projectTexts: Localized<Record<string, ProjectText>> = {
   en: {
+    caozada: {
+      tagline: 'No more loose spreadsheets: every dog in one tap.',
+      summary: 'Roll call, daily sheet, boarding, training sessions and each owner\'s monthly bill, for people who care for dogs as a business.',
+      description: 'My first product built for other people, not for me. It started at a dog daycare where the roll call lived on a printed sheet and attendance was counted by hand at the end of the month to bill the owners. The daily sheet still looks like the paper one, with taps instead of a highlighter; it works offline without losing a single tap; and each owner\'s bill comes out ready to send on WhatsApp. Businesses with many dogs send a photo of their notebook to the AI assistant they already use, and it signs everyone up for them.',
+      features: [
+        'Daily sheet that looks like paper, with taps instead of a highlighter',
+        'Works offline without losing a tap',
+        'Monthly bill per owner, ready to send on WhatsApp',
+        'Import a notebook or spreadsheet through your AI assistant'
+      ],
+      status: 'Interface in Portuguese · for dog daycares, boarding and trainers'
+    },
     'trem-que-sorteia': {
       tagline: 'Goes through everyone in a single loop.',
       summary: 'A free Secret Santa app, no sign-up: one gift circle with everyone, two-way restrictions and secret links sent over WhatsApp.',
-      description: '"Trem" is how people in Minas Gerais say "thing", so the name means "the thing that draws". It organizes Secret Santa with no sign-up: the draw always forms one single circle with everyone, so there are no closed little groups; couples are kept apart with two-way restrictions; and each person gets a secret link on WhatsApp, so nobody has to be in the same room. It runs entirely on Cloudflare\'s free tier, in plain HTML, CSS and JS with no build step.',
+      description: '"Trem" is how people in Minas Gerais say "thing", so the name means "the thing that draws". It organizes Secret Santa with no sign-up: the draw always forms one single circle with everyone, so there are no closed little groups; couples are kept apart with two-way restrictions; and each person gets a secret link on WhatsApp, so nobody has to be in the same room.',
       features: [
-        'Single-Circle Draw with Two-Way Restrictions',
-        'Secret Links via WhatsApp & "Who Has Opened" Tracker',
-        'Shared Gift Wish List',
-        'E2E on Chrome, Safari, Firefox, Android & iPhone, WCAG 2.2 AA'
+        'Single-circle draw with two-way restrictions',
+        'Secret links via WhatsApp & "who has opened" tracker',
+        'Shared gift wish list',
+        'Tested on iPhone, Android & desktop, built for accessibility'
       ],
       status: 'Interface in Portuguese · Android app coming soon to Play Store'
     },
     itinera: {
       tagline: 'Trips planned around real travel times.',
       summary: 'A collaborative trip planner that turns a list of places into an optimized day-by-day itinerary.',
-      description: 'Born from a 14-day trip to New York that I planned entirely by hand: amazing, but impossible to repeat for every trip. Itinera does that work for me. It plans each day around hotels, opening hours and real travel times, combining geo-clustering, a route solver and Gemini to optimize the order, and lets travel companions plan together through shared trips and QR invites.',
+      description: 'Born from a 14-day trip to New York that I planned entirely by hand: amazing, but impossible to repeat for every trip. Itinera does that work for me. It plans each day around your hotel, opening hours and real travel times, with AI to find the best order, and lets travel companions plan together through shared trips and QR invites.',
       features: [
-        'Hybrid Itinerary Optimizer (Clustering + TSP + AI)',
-        'Real Travel Times & Opening Hours',
-        'Collaborative Trips with Roles & QR Invites',
-        'Reservations, Notes & Attachments'
+        'Itinerary built for you, in the best order',
+        'Real travel times & opening hours',
+        'Collaborative trips with roles & QR invites',
+        'Reservations, notes & attachments'
       ],
       status: 'Interface in Portuguese'
     },
@@ -115,48 +143,59 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
       summary: 'Tell it what\'s in your fridge and it finds a real recipe, sent in by people who cook. No sign-up.',
       description: 'The first version was a form that asked AI for recipes: nobody had tested them, and asking ChatGPT directly gave the same result. So I started over without AI. A single search box understands ingredients, dish type and time all mixed together ("chicken potato quick"), every recipe comes from someone who cooks and goes through moderation, ratings show what actually works, and a cook mode walks you through it step by step with the screen kept awake.',
       features: [
-        'One Search for Ingredients, Dish Type & Time',
-        '"Kicumê?" Button: a Good Recipe for Right Now',
-        'Exact & Household Measures, Scalable Portions',
-        'Step-by-Step Cook Mode with Wake Lock'
+        'One search for ingredients, dish type & time',
+        '"Kicumê?" button: a good recipe for right now',
+        'Exact & household measures, scalable portions',
+        'Step-by-step cook mode, screen stays on'
       ],
       status: 'Interface in Portuguese'
     },
     nudge: {
       tagline: 'Sustainable micro-habits.',
-      summary: 'A mobile-first PWA designed to turn small recurring actions into sustainable habits.',
-      description: 'My daily tool for turning small recurring actions into sustainable habits. Built with a mobile-first approach, it works completely offline as a PWA and is distributed as a native Android app via TWA.',
+      summary: 'A phone app that turns small recurring actions into habits that last.',
+      description: 'My daily tool for turning small recurring actions into habits that last. It was made for the phone first, works with no internet and runs straight from the browser, with an Android app on its way to the Play Store.',
       features: [
-        'Mobile-First Habit Tracking',
-        'Trusted Web Activity (Android)',
-        'Offline-First Support',
-        'Internationalization (i18n)'
+        'Made for your phone',
+        'Works with no internet',
+        'In English and Portuguese'
       ],
       status: 'Android app coming soon to Play Store'
     }
   },
   pt: {
+    caozada: {
+      tagline: 'Chega de planilha solta: cada cão num toque.',
+      summary: 'A chamada, a folha do dia, as hospedagens, as aulas e a conta do mês de cada tutor, para quem cuida de cães como negócio.',
+      description: 'Meu primeiro produto feito para outras pessoas, e não para mim. Começou numa creche de cães onde a chamada era uma folha impressa e a presença era contada à mão no fim do mês para cobrar os tutores. A folha do dia continua do jeito do papel, com toques no lugar do grifo; funciona sem internet sem perder nenhum toque; e a conta de cada tutor sai pronta para mandar pelo WhatsApp. Quem tem muitos cães manda a foto do caderno para o assistente de IA que já usa, e ele cadastra tudo sozinho.',
+      features: [
+        'Folha do dia do jeito do papel, com toques no lugar do grifo',
+        'Funciona sem internet sem perder nenhum toque',
+        'Conta do mês por tutor, pronta para o WhatsApp',
+        'Importa o caderno ou a planilha pelo assistente de IA'
+      ],
+      status: 'Para creche, hotelzinho e adestrador'
+    },
     'trem-que-sorteia': {
       tagline: 'Passa por todo mundo numa volta só.',
       summary: 'Sorteio de amigo oculto grátis e sem cadastro: uma roda única com todos, restrições nos dois sentidos e links secretos pelo WhatsApp.',
-      description: 'Em Minas, tudo é "trem", então o nome é literalmente "a coisa que sorteia". Ele organiza o amigo oculto sem cadastro: o sorteio sempre forma uma roda única com todo mundo, sem grupinhos fechados; casais não se tiram graças às restrições nos dois sentidos; e cada pessoa recebe o próprio link secreto pelo WhatsApp, sem precisar juntar ninguém. Roda inteiro no plano gratuito da Cloudflare, em HTML, CSS e JS puros, sem etapa de build.',
+      description: 'Em Minas, tudo é "trem", então o nome é literalmente "a coisa que sorteia". Ele organiza o amigo oculto sem cadastro: o sorteio sempre forma uma roda única com todo mundo, sem grupinhos fechados; casais não se tiram graças às restrições nos dois sentidos; e cada pessoa recebe o próprio link secreto pelo WhatsApp, sem precisar juntar ninguém.',
       features: [
-        'Roda Única com Restrições nos Dois Sentidos',
-        'Links Secretos pelo WhatsApp e Aviso de Quem Já Abriu',
-        'Lista de Presentes Compartilhada',
-        'E2E em Chrome, Safari, Firefox, Android e iPhone, WCAG 2.2 AA'
+        'Roda única com restrições nos dois sentidos',
+        'Links secretos pelo WhatsApp e aviso de quem já abriu',
+        'Lista de presentes compartilhada',
+        'Testado em iPhone, Android e computador, com acessibilidade'
       ],
       status: 'App Android em breve na Play Store'
     },
     itinera: {
       tagline: 'Viagens planejadas com os tempos de deslocamento reais.',
       summary: 'Um planejador de viagens colaborativo que transforma uma lista de lugares em um roteiro otimizado, dia a dia.',
-      description: 'Nasceu de uma viagem de 14 dias para Nova York que planejei inteira à mão: incrível, mas impossível de repetir a cada viagem. O Itinera faz esse trabalho por mim. Ele monta cada dia em torno do hotel, dos horários de funcionamento e dos tempos reais de deslocamento, combinando agrupamento geográfico, um solucionador de rotas e o Gemini para otimizar a ordem, e deixa quem viaja junto planejar em conjunto com viagens compartilhadas e convites por QR code.',
+      description: 'Nasceu de uma viagem de 14 dias para Nova York que planejei inteira à mão: incrível, mas impossível de repetir a cada viagem. O Itinera faz esse trabalho por mim. Ele monta cada dia em torno do hotel, dos horários de funcionamento e dos tempos reais de deslocamento, com a ajuda de IA para achar a melhor ordem, e deixa quem viaja junto planejar em conjunto com viagens compartilhadas e convites por QR code.',
       features: [
-        'Otimizador Híbrido de Roteiro (Clustering + TSP + IA)',
-        'Tempos Reais de Deslocamento e Horários de Funcionamento',
-        'Viagens Colaborativas com Papéis e Convites por QR Code',
-        'Reservas, Anotações e Anexos'
+        'Roteiro montado sozinho, na melhor ordem',
+        'Tempos reais de deslocamento e horários de funcionamento',
+        'Viagens colaborativas com papéis e convites por QR code',
+        'Reservas, anotações e anexos'
       ]
     },
     kicume: {
@@ -164,21 +203,20 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
       summary: 'Diz o que tem na geladeira e o app acha uma receita de verdade, enviada por quem cozinha. Sem cadastro.',
       description: 'A primeira versão era um formulário que pedia receitas para a IA: ninguém tinha testado aquelas receitas, e perguntar direto ao ChatGPT dava no mesmo. Então recomecei do zero, sem IA. Um campo de busca só entende ingredientes, tipo de prato e tempo misturados ("frango batata rápido"), toda receita vem de quem cozinha e passa por moderação, as notas mostram o que funciona de verdade e o modo cozinhar guia passo a passo, com a tela sempre acesa.',
       features: [
-        'Uma Busca para Ingredientes, Tipo de Prato e Tempo',
-        'Botão "Kicumê?": uma Receita Boa para Agora',
-        'Medidas Exatas e Caseiras, Porções Ajustáveis',
-        'Modo Cozinhar Passo a Passo com a Tela Acesa'
+        'Uma busca para ingredientes, tipo de prato e tempo',
+        'Botão "Kicumê?": uma receita boa para agora',
+        'Medidas exatas e caseiras, porções ajustáveis',
+        'Modo cozinhar passo a passo com a tela acesa'
       ]
     },
     nudge: {
       tagline: 'Micro-hábitos sustentáveis.',
-      summary: 'Um PWA mobile-first feito para transformar pequenas ações recorrentes em hábitos sustentáveis.',
-      description: 'Minha ferramenta do dia a dia para transformar pequenas ações recorrentes em hábitos sustentáveis. Feito com abordagem mobile-first, funciona totalmente offline como PWA e é distribuído como app Android nativo via TWA.',
+      summary: 'Um app de celular para transformar pequenas ações recorrentes em hábitos que duram.',
+      description: 'Minha ferramenta do dia a dia para transformar pequenas ações recorrentes em hábitos que duram. Foi pensado primeiro para o celular, funciona sem internet e abre direto no navegador, com o app Android a caminho da Play Store.',
       features: [
-        'Acompanhamento de Hábitos Mobile-First',
-        'Trusted Web Activity (Android)',
-        'Funciona Offline',
-        'Internacionalização (i18n)'
+        'Feito para o celular',
+        'Funciona sem internet',
+        'Em português e em inglês'
       ],
       status: 'App Android em breve na Play Store'
     }
