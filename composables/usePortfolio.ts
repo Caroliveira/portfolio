@@ -80,8 +80,8 @@ const projectBase = [
     id: 'kicume',
     title: 'Kicumê?',
     logo: '/assets/images/projects/kicume-logo.svg',
-    tech: ['React Router 8', 'React 19', 'Cloudflare Workers', 'D1 (SQLite)', 'Tailwind', 'Vitest', 'TWA'],
-    links: { demo: 'https://kicume.com/', github: '#' },
+    tech: ['React Router 8', 'React 19', 'Cloudflare Workers', 'D1 (SQLite)', 'OpenAI', 'Tailwind', 'Vitest', 'Playwright', 'TWA'],
+    links: { demo: 'https://kicume.com/?ref=portfolio', github: '#' },
     category: 'LifestyleApplication',
     platforms: 'Web, Android',
     kind: 'personal'
@@ -139,14 +139,14 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
       status: 'Interface in Portuguese'
     },
     kicume: {
-      tagline: 'What to cook with what you already have.',
-      summary: 'Tell it what\'s in your fridge and it finds a real recipe, sent in by people who cook. No sign-up.',
-      description: 'The first version was a form that asked AI for recipes: nobody had tested them, and asking ChatGPT directly gave the same result. So I started over without AI. A single search box understands ingredients, dish type and time all mixed together ("chicken potato quick"), every recipe comes from someone who cooks and goes through moderation, ratings show what actually works, and a cook mode walks you through it step by step with the screen kept awake.',
+      tagline: 'What your household eats today, with what\'s already at home.',
+      summary: 'Snap the grocery receipt and the app fills in your pantry. Every day it suggests one dish you can make with what you have.',
+      description: 'At 5 p.m. nobody wants a list of 40 recipes: they want one answer. So kicumê? became an app for the whole household. The pantry comes from a photo of the grocery receipt, so nobody types in what they bought, and anything you correct sticks for the next receipts. Each day it suggests one dish with what you have and what runs out first, the shopping list builds itself, and spending comes from the same receipts, no spreadsheet. Everyone at home sees the same pantry and list through an invite link.',
       features: [
-        'One search for ingredients, dish type & time',
-        '"Kicumê?" button: a good recipe for right now',
-        'Exact & household measures, scalable portions',
-        'Step-by-step cook mode, screen stays on'
+        'Pantry from a photo of the grocery receipt',
+        'One suggestion a day with what you have at home',
+        'Shopping list that builds itself',
+        'Monthly spending without a spreadsheet'
       ],
       status: 'Interface in Portuguese'
     },
@@ -199,14 +199,14 @@ const projectTexts: Localized<Record<string, ProjectText>> = {
       ]
     },
     kicume: {
-      tagline: 'O que cozinhar com o que você tem em casa.',
-      summary: 'Diz o que tem na geladeira e o app acha uma receita de verdade, enviada por quem cozinha. Sem cadastro.',
-      description: 'A primeira versão era um formulário que pedia receitas para a IA: ninguém tinha testado aquelas receitas, e perguntar direto ao ChatGPT dava no mesmo. Então recomecei do zero, sem IA. Um campo de busca só entende ingredientes, tipo de prato e tempo misturados ("frango batata rápido"), toda receita vem de quem cozinha e passa por moderação, as notas mostram o que funciona de verdade e o modo cozinhar guia passo a passo, com a tela sempre acesa.',
+      tagline: 'O que a sua casa vai comer hoje, com o que já tem.',
+      summary: 'Tira foto do cupom do mercado e o app monta a despensa da casa. Todo dia, ele sugere um prato que dá para fazer com o que vocês têm.',
+      description: 'Às 17h ninguém quer uma lista de 40 receitas: quer uma resposta. Por isso o kicumê? virou o app da casa. A despensa vem da foto do cupom do mercado, sem ninguém digitar o que comprou, e o que você corrige vale para os próximos cupons. Todo dia ele sugere um prato com o que tem e com o que vai acabar primeiro, a lista de compras se monta sozinha e os gastos saem dos mesmos cupons, sem planilha. Quem mora junto vê a mesma despensa e a mesma lista, por um link de convite.',
       features: [
-        'Uma busca para ingredientes, tipo de prato e tempo',
-        'Botão "Kicumê?": uma receita boa para agora',
-        'Medidas exatas e caseiras, porções ajustáveis',
-        'Modo cozinhar passo a passo com a tela acesa'
+        'Despensa pela foto do cupom do mercado',
+        'Uma sugestão por dia com o que tem em casa',
+        'Lista de compras que se monta sozinha',
+        'Gastos do mês sem planilha'
       ]
     },
     nudge: {
