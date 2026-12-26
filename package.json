@@ -24,7 +24,7 @@
     "@nuxt/fonts": "^1.2.2",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/tailwindcss": "^6.14.0",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "serve": "^14.2.8",
     "unstorage": "1.17.6"
   },
